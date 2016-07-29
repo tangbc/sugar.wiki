@@ -1,5 +1,5 @@
-**sugar.js**
-* [使用场景](/tangbc/sugar/wiki/Home)
+**sugar**
+* [介绍](/tangbc/sugar/wiki/Home)
 
 **组件系统**
 * [组件定义与创建](/tangbc/sugar/wiki/Define-and-Create)
