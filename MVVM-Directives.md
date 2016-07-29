@@ -1,5 +1,5 @@
-##MVVM 所有指令详细说明
-<u>**以下所有指令的使用都可以在这里修改代码进行预览: [jsfiddle](https://jsfiddle.net/tangbc/t4b9r4np/2/)**</u>
+##MVVM 指令系统
+<u>**以下所有指令的使用都可以在 [jsfiddle](https://jsfiddle.net/tangbc/t4b9r4np/2/) 进行预览或修改**</u>
 
 ### v-el
 * 说明：

@@ -3,39 +3,39 @@
 ### 1. Module 基础模块实例方法
 系统模块基础类，实现所有模块的通用方法
 
-* #### `create(name, Class, config)` 同步创建子模块实例
+#### `create(name, Class, config)` 同步创建子模块实例
 
-	* 参数说明：
-		```json
-		{String}   name   <必选> [子模块名称]
-		{Function} Class  <必选> [用于创建子模块实例的类（生成函数），通常是继承于 sugar.Component 的类]
-		{Object}   config <可选> [子模块的配置参数]
-		```
+* 参数说明：
+	```
+	{String}   name   <必选> [子模块名称]
+	{Function} Class  <必选> [用于创建子模块实例的类（生成函数），通常是继承于 sugar.Component 的类]
+	{Object}   config <可选> [子模块的配置参数]
+	```
 
-	* 返回值：创建成功后的子模块实例
+* 返回值：创建成功后的子模块实例
 
-	* 用法示例：
-		```javascript
-		// sugar.Component 为视图组件基础模块的类，继承于 sugar.Module ，用于定义视图组件
+* 用法示例：
+	```javascript
+	// sugar.Component 为视图组件基础模块的类，继承于 sugar.Module ，用于定义视图组件
 
-		var Page = sugar.Component.extend({
-			// 定义视图组件
-		});
-		// 或者采用引入方式：var Page = require('/path/to/page');
+	var Page = sugar.Component.extend({
+		// 定义视图组件
+	});
+	// 或者采用引入方式：var Page = require('/path/to/page');
 
-		sugar.core.create('page', Page, {
-			// 模块配置参数
-		});
-		```
+	sugar.core.create('page', Page, {
+		// 模块配置参数
+	});
+	```
 
 
-* #### `getParent()` 获取当前模块实例的父模块实例（创建者）
+#### `getParent()` 获取当前模块实例的父模块实例（创建者）
 
-	* 参数说明：不需要参数
+* 参数说明：不需要参数
 
-	* 返回值：父模块实例或 null，null 表示该模块是由 sugar.core 实例创建的顶层模块
+* 返回值：父模块实例或 null，null 表示该模块是由 sugar.core 实例创建的顶层模块
 
-	* 用法示例：
+* 用法示例：
 		```javascript
 		// 定义 header 视图组件
 		var Header = sugar.Component.extend({
@@ -64,16 +64,16 @@
 		```
 
 
-* #### `getChild(name)` 获取当前模块实例的指定子模块实例
+#### `getChild(name)` 获取当前模块实例的指定子模块实例
 
-	* 参数说明：
-		```json
-		{String} name <必选> [子模块的名称]
-		```
+* 参数说明：
+	```
+	{String} name <必选> [子模块的名称]
+	```
 
-	* 返回值：子模块实例，不存在则返回null
+* 返回值：子模块实例，不存在则返回null
 
-	* 用法示例：
+* 用法示例：
 		```javascript
 		// 定义 header 视图组件
 		var Header = sugar.Component.extend({/* 定义视图组件…… */});
@@ -92,16 +92,16 @@
 		```
 
 
-* #### `getChilds(returnArray)` 获取当前模块实例的所有子模块实例
+#### `getChilds(returnArray)` 获取当前模块实例的所有子模块实例
 
-	* 参数说明：
-		```json
-		{Boolean} returnArray <可选> [返回的子模块集合是否是数组的形式，否则为映射对象形式]
-		```
+* 参数说明：
+	```
+	{Boolean} returnArray <可选> [返回的子模块集合是否是数组的形式，否则为映射对象形式]
+	```
 
-	* 返回值：子模块集合
+* 返回值：子模块集合
 
-	* 用法示例：
+* 用法示例：
 		```javascript
 		// 定义 header 视图组件
 		var Header = sugar.Component.extend({/* …… */});
@@ -134,18 +134,18 @@
 		});
 		```
 
-* #### `fire(name, param, callback)` 模块通信：冒泡方式发送消息
+#### `fire(name, param, callback)` 模块通信：冒泡方式发送消息
 
-	* 参数说明：
-		```json
-		{String}   name     <必选> [消息名称]
-		{Mix}      param    <可选> [消息参数（内容）]
-		{Function} callback <可选> [消息被接受者接收完毕后的回调函数]
-		```
+* 参数说明：
+	```
+	{String}   name     <必选> [消息名称]
+	{Mix}      param    <可选> [消息参数（内容）]
+	{Function} callback <可选> [消息被接受者接收完毕后的回调函数]
+	```
 
-	* 返回值：无
+* 返回值：无
 
-	* 用法示例：
+* 用法示例：
 		```javascript
 		// 定义导航视图组件
 		var Nav = sugar.Component.extend({
@@ -190,18 +190,18 @@
 		```
 
 
-* #### `broadcast(name, param, callback)` 模块通信：向下广播方式发送消息
+#### `broadcast(name, param, callback)` 模块通信：向下广播方式发送消息
 
-	* 参数说明：
-		```json
-		{String}   name     <必选> [消息名称]
-		{Mix}      param    <可选> [消息参数（内容）]
-		{Function} callback <可选> [消息被接受者接收完毕后的回调函数]
-		```
+* 参数说明：
+	```
+	{String}   name     <必选> [消息名称]
+	{Mix}      param    <可选> [消息参数（内容）]
+	{Function} callback <可选> [消息被接受者接收完毕后的回调函数]
+	```
 
-	* 返回值：无
+* 返回值：无
 
-	* 用法示例：
+* 用法示例：
 		```javascript
 		// 定义导航视图组件
 		var Nav = sugar.Component.extend({
@@ -254,21 +254,21 @@
 		```
 
 
-* #### `notify(receiver, name, param, callback)` 模块通信：向指定的模块发送消息
+#### `notify(receiver, name, param, callback)` 模块通信：向指定的模块发送消息
 
-	* 参数说明：
-		```json
-		{String}   receiver <必选> [接受消息的模块实例名称，有层级时以.分隔并且要求完整层级]
-		{String}   name     <必选> [消息名称]
-		{Mix}      param    <可选> [消息参数（内容）]
-		{Function} callback <可选> [消息被接受者接收完毕后的回调函数]
-		```
+* 参数说明：
+	```
+	{String}   receiver <必选> [接受消息的模块实例名称，有层级时以.分隔并且要求完整层级]
+	{String}   name     <必选> [消息名称]
+	{Mix}      param    <可选> [消息参数（内容）]
+	{Function} callback <可选> [消息被接受者接收完毕后的回调函数]
+	```
 
-	* 返回值：无
+* 返回值：无
 
-	* 特殊说明：fire 和 broadcast 方式要求通信的模块之间存在父子关系，而 notify 方式可以用于任何两个模块之间的通信，并且不会在发送者实例上开始触发消息
+* 特殊说明：fire 和 broadcast 方式要求通信的模块之间存在父子关系，而 notify 方式可以用于任何两个模块之间的通信，并且不会在发送者实例上开始触发消息
 
-	* 用法示例：
+* 用法示例：
 		```javascript
 		var PageA = sugar.Component.extend({
 			viewReady: function() {
@@ -286,18 +286,18 @@
 		```
 
 
-* #### `destroy(notify)` 模块销毁
+#### `destroy(notify)` 模块销毁
 
-	* 参数说明：
-		```json
-		{Boolean} notify <可选> [为 true 时，销毁后会向父模块发送 subDestroyed 消息]
-		```
+* 参数说明：
+	```
+	{Boolean} notify <可选> [为 true 时，销毁后会向父模块发送 subDestroyed 消息]
+	```
 
-	* 返回值：无
+* 返回值：无
 
-	* 特殊说明：模块在 destroy 在之前会调用当前模块的 beforeDestroy 方法，销毁后会调用 afterDestroy 方法
+* 特殊说明：模块在 destroy 在之前会调用当前模块的 beforeDestroy 方法，销毁后会调用 afterDestroy 方法
 
-	* 用法示例：
+* 用法示例：
 		```javascript
 		var Page = sugar.Component.extend({/* …… */});
 
@@ -310,52 +310,52 @@
 ### 2. core 实例方法
 core 是由 sugar 中的核心实例（继承于 Module 类），所以拥有以上基础模块所有的实例方法，另外拓展了两个自身方法：
 
-* #### `get(name)` 获取顶层模块实例
+#### `get(name)` 获取顶层模块实例
 
-	* 参数说明：
-		```json
-		{String} name <必选> [子模块的名称]
-		```
+* 参数说明：
+	```
+	{String} name <必选> [子模块的名称]
+	```
 
-	* 返回值：由 sugar.core 创建的顶层模块实例，不存在或已销毁则返回 null
+* 返回值：由 sugar.core 创建的顶层模块实例，不存在或已销毁则返回 null
 
-	* 特殊说明：该方法只是实现用 sugar.core.get(name) 来代替 sugar.core.getChild(name) 而已，两者相同
+* 特殊说明：该方法只是实现用 sugar.core.get(name) 来代替 sugar.core.getChild(name) 而已，两者相同
 
 
-* #### `globalCast(name, param)` 模块通信：全局广播消息
+#### `globalCast(name, param)` 模块通信：全局广播消息
 
-	* 参数说明：
-		```json
-		{String} name  <必选> [消息名称]
-		{Mix}    param <可选> [消息参数（内容）]
-		```
+* 参数说明：
+	```
+	{String} name  <必选> [消息名称]
+	{Mix}    param <可选> [消息参数（内容）]
+	```
 
-	* 返回值：无
+* 返回值：无
 
-	* 用法示例：
-		```javascript
-		var user = 'xxx';
-		// 全局广播 userLogin，将触发系统模块树中所有的模块实例的 onUserLogin 方法
-		sugar.core.globalCast('userLogin', user);
-		```
+* 用法示例：
+	```javascript
+	var user = 'xxx';
+	// 全局广播 userLogin，将触发系统模块树中所有的模块实例的 onUserLogin 方法
+	sugar.core.globalCast('userLogin', user);
+	```
 
 
 ### 3. Component 视图组件实例方法
 Component 类继承于 Module 类，所以 Component 的实例也有基础模块实例的所有方法。为了完善视图操作，自身拓展了一些方法和属性
 
-* #### `init(config, parent)` 视图组件状态/参数初始化
+#### `init(config, parent)` 视图组件状态/参数初始化
 
-	* 参数说明：
-		```json
-		{Object} config [视图组件生成实例的配置参数，可以覆盖和拓展 Component 类的参数]
-		{Object} parent [父模块实例，没特殊需求基本上用不到]
-		```
+* 参数说明：
+	```
+	{Object} config [视图组件生成实例的配置参数，可以覆盖和拓展 Component 类的参数]
+	{Object} parent [父模块实例，没特殊需求基本上用不到]
+	```
 
-	* 返回值：无
+* 返回值：无
 
-	* 特殊说明：init 方法的作用是定义整个视图组件的初始状态、配置参数、MVVM 视图层初始化的，不建议在 init 方法里面含有任何业务逻辑的代码（虽然可以有）。视图组件在被创建成实例之后会默认调用 init 方法（详见 Module 的 create 方法实现）， init 方法会根据配置参数进行视图布局的渲染，在渲染完成后会调用 cbRender 参数指定的方法（默认为 viewReady ），业务逻辑比如事件绑定、数据加载等建议在 viewReady 中处理
+* 特殊说明：init 方法的作用是定义整个视图组件的初始状态、配置参数、MVVM 视图层初始化的，不建议在 init 方法里面含有任何业务逻辑的代码（虽然可以有）。视图组件在被创建成实例之后会默认调用 init 方法（详见 Module 的 create 方法实现）， init 方法会根据配置参数进行视图布局的渲染，在渲染完成后会调用 cbRender 参数指定的方法（默认为 viewReady ），业务逻辑比如事件绑定、数据加载等建议在 viewReady 中处理
 
-	* 用法示例：
+* 用法示例：
 		```javascript
 		// 这里的 Page 只是定义一个 Page 类（生成函数），这个 Page 类是继承于 Component 类的
 		var Page = sugar.Component.extend({
@@ -402,49 +402,49 @@ Component 类继承于 Module 类，所以 Component 的实例也有基础模块
 		```
 
 
-* #### `getConfig(name)` 获取模块配置
+#### `getConfig(name)` 获取模块配置
 
-	* 参数说明：
-		```json
-		{String} name <可选> [获取指定的参数配置，不传则返回整个配置对象]
-		```
+* 参数说明：
+	```
+	{String} name <可选> [获取指定的参数配置，不传则返回整个配置对象]
+	```
 
-	* 返回值：参数值或参数对象
+* 返回值：参数值或参数对象
 
-	* 用法示例：
-		```javascript
-		var Page = sugar.Component.extend({
-			init: function(config) {
-				config = sugar.cover({
-					'target': document.querySelector('body')
-					'class' : 'page-main',
-					'tag'   : 'b',
-					'html'  : 'I am a page'
-				});
-				this.Super('init', arguments);
-			},
-			viewReady: function() {
-				var html = this.getConfig('html');
-				// 'I am a page'
+* 用法示例：
+	```javascript
+	var Page = sugar.Component.extend({
+		init: function(config) {
+			config = sugar.cover({
+				'target': document.querySelector('body')
+				'class' : 'page-main',
+				'tag'   : 'b',
+				'html'  : 'I am a page'
+			});
+			this.Super('init', arguments);
+		},
+		viewReady: function() {
+			var html = this.getConfig('html');
+			// 'I am a page'
 
-				var cfg = this.getConfig();
-				// {'class': 'page-main', 'tag': 'b', 'html': 'I am a page'}
-			}
-		});
-		```
+			var cfg = this.getConfig();
+			// {'class': 'page-main', 'tag': 'b', 'html': 'I am a page'}
+		}
+	});
+	```
 
 
-* #### `setConfig(name, value)` 设置模块配置
+#### `setConfig(name, value)` 设置模块配置
 
-	* 参数说明：
-		```json
-		{String} name  <必选> [需要设置的配置参数名]
-		{Mix}    value <必选> [设置的值，null则会删除该配置参数]
-		```
+* 参数说明：
+	```
+	{String} name  <必选> [需要设置的配置参数名]
+	{Mix}    value <必选> [设置的值，null则会删除该配置参数]
+	```
 
-	* 返回值：操作成功与否的Boolean
+* 返回值：操作成功与否的Boolean
 
-	* 用法示例：
+* 用法示例：
 		```javascript
 		var Page = sugar.Component.extend({
 			init: function(config) {
@@ -468,16 +468,16 @@ Component 类继承于 Module 类，所以 Component 的实例也有基础模块
 
 
 
-* #### `query(selector)` 获取/查找视图组件的DOM元素
+#### `query(selector)` 获取/查找视图组件的DOM元素
 
-	* 参数说明：
-		```json
-		{String} selector <必选> [元素选择器]
-		```
+* 参数说明：
+	```
+	{String} selector <必选> [元素选择器]
+	```
 
-	* 返回值：DOMElement
+* 返回值：DOMElement
 
-	* 用法示例：
+* 用法示例：
 		```javascript
 		var Page = sugar.Component.extend({
 			init: function(config) {
@@ -497,40 +497,40 @@ Component 类继承于 Module 类，所以 Component 的实例也有基础模块
 		```
 
 
-* #### `queryAll(selector)` 获取/查找视图组件的DOM元素
+#### `queryAll(selector)` 获取/查找视图组件的DOM元素
 
-	* 参数说明：
-		```json
-		{String} selector <必选> [元素选择器]
-		```
+* 参数说明：
+	```
+	{String} selector <必选> [元素选择器]
+	```
 
-	* 返回值：NodeList
-
-
-* #### `bind(elm, event, callback, capture)` 为元素添加绑定事件
-
-	（参见 addEventListener 方法）
+* 返回值：NodeList
 
 
-* #### `unbind(elm, event, callback, capture)` 从元素上移除事件绑定
+#### `bind(elm, event, callback, capture)` 为元素添加绑定事件
 
-	（参见 removeEventListener 方法）
+（参见 addEventListener 方法）
+
+
+#### `unbind(elm, event, callback, capture)` 从元素上移除事件绑定
+
+（参见 removeEventListener 方法）
 
 
 ### 4、ajax 实例方法
-* #### `sugar.ajax.get(uri, param, callback, context)` Ajax GET 请求
+#### `sugar.ajax.get(uri, param, callback, context)` Ajax GET 请求
 
-	* 参数说明：
-		```json
-		{String}   uri      <必选> [请求地址]
-		{Object}   param    <可选> [请求参数]
-		{Function} callback <必选> [请求回调]
-		{Object}   context  <可选> [回调函数执行上下文]
-		```
+* 参数说明：
+	```
+	{String}   uri      <必选> [请求地址]
+	{Object}   param    <可选> [请求参数]
+	{Function} callback <必选> [请求回调]
+	{Object}   context  <可选> [回调函数执行上下文]
+	```
 
-	* 返回值：无
+* 返回值：无
 
-	* 用法示例：
+* 用法示例：
 		```javascript
 		var Page = sugar.Component.extend({
 			viewReady: function() {
@@ -547,18 +547,18 @@ Component 类继承于 Module 类，所以 Component 的实例也有基础模块
 		```
 
 
-* #### `sugar.ajax.post(uri, param, callback, context)` Ajax POST 请求
+#### `sugar.ajax.post(uri, param, callback, context)` Ajax POST 请求
 
-	（参照 get 请求）
+（参照 get 请求）
 
 
-* #### `sugar.ajax.load(uri, param, callback, context)` 加载静态文本文件
+#### `sugar.ajax.load(uri, param, callback, context)` 加载静态文本文件
 
-	* 参数说明：（参照 get 请求）
+* 参数说明：（参照 get 请求）
 
-	* 返回值：无
+* 返回值：无
 
-	* 用法示例：（参照 get 请求）
+* 用法示例：（参照 get 请求）
 
 
 ### 5. util 工具库

@@ -1,10 +1,10 @@
 ## 组件的嵌套
 
-组件的嵌套/包含对解决复杂交互有很大的好处，`sugar` 支持命令式和声明式两种组件嵌套方式
+组件的嵌套对解决复杂的交互有很大的用处，`sugar` 支持命令式和声明式两种组件嵌套方式。
 
 
 ### 命令式嵌套
-组件的命令式嵌套实际上是调用模块 API 的 `create` 方法去实现子组件的创建/嵌套
+组件的命令式嵌套实际上是调用模块 API 的 `create` 方法去实现子组件的嵌套/创建
 
 ```javascript
 var AnOtherComponent = sugar.Component.extend({/**/});
@@ -24,17 +24,18 @@ var MyComponent = sugar.Component.extend({
 	}
 });
 
+// 添加的页面中：
 sugar.core.create('mycomponent', MyComponent, {
 	'target': document.body
 });
 ```
 
-组件的命令式嵌套只能用在组件渲染完毕（viewReady）之后，而且只能手动的去 create 子组件，这种方式适用于嵌套组件数目很少的情况。
+组件的命令式嵌套只能在组件渲染完毕（viewReady）之后使用，而且只能手动的去 `create` 子组件，这种方式只适用于嵌套组件数目很少的情况。
 
 
 ### 声明式嵌套
 
-为了解决命令式嵌套的不足，视图组件还支持声明式嵌套：
+为了解决组件命令式嵌套的不足，视图组件还支持声明式嵌套（组件自定义标签）：
 
 ```javascript
 var AnOtherComponent = sugar.Component.extend({
@@ -58,7 +59,8 @@ var MyComponent = sugar.Component.extend({
 			// 子组件注册对象
 			'childs': {
 				'SubComponentOne': AnOtherComponent,
-				'SubComponentTwo': [AnOtherComponent, {'class': 'subcomp'}] // 可添加子组件配置参数
+				// 也可用数组的形式添加子组件和它的配置参数
+				'SubComponentTwo': [AnOtherComponent, {'class': 'subcomp'}]
 			}
 		});
 		this.Super('init', arguments);
@@ -86,7 +88,7 @@ sugar.core.create('mycomponent', MyComponent, {
 ...
 ```
 
-以上在组件内部布局需要嵌套子组件的地方标记组件名称 `<SubComponentOne></SubComponentOne>`，然后通过配置参数 `childs` 定义嵌套组件的信息（组件类和配置参数等）
+声明式嵌套子组件需要在组件内部布局用自定义标签 `<SubName></SubName>` 来表示，然后通过配置参数 `childs` 来定义嵌套组件的信息（组件类和配置参数等）标签的位置就是嵌套组件的位置，标签的名称就是嵌套组件的名称。
 
 
-声明式嵌套的组件将会在外部的组件的渲染过程中同步创建，所以在 `viewReady` 之前，所有嵌套的组件已经创建完成
+声明式嵌套的组件将会在外部子组件的渲染过程中同步创建，所以在所有嵌套的组件创建完成之后才会调用 `viewReady` 方法。

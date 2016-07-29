@@ -1,11 +1,11 @@
 ## 组件布局
 
-组件布局有三种形式：直接布局、外部模板布局和文档原有模板
+`sugar` 的组件布局有三种形式：直接布局、外部模板布局和文档原有模板布局。
 
 
 ### 直接布局
 
-直接把布局字符创放到配置参数 `html` 即可：
+直接把布局字符串放到配置参数 `html` 即可：
 
 ```javascript
 var MyComponent = sugar.Component.extend({
@@ -20,7 +20,7 @@ var MyComponent = sugar.Component.extend({
 
 ### 外部模板布局
 
-将模板的静态文件地址放到配置参数 'template' 即可，`sugar` 用 Ajax 请求地址，将返回的文本添加到布局中，另外，可以用参数 `tplParam` 来添加请求的参数：
+将模板的静态文件地址放到配置参数 `template` 即可，`sugar` 用 Ajax 请求模板地址，将返回的结果添加到布局中，另外，可以用 `tplParam` 来添加请求的参数：
 
 ```javascript
 var MyComponent = sugar.Component.extend({
@@ -43,7 +43,7 @@ tpl/component.html 文件：
 
 ## 文档原有模板
 
-将组件的布局预先写在 `<body></body>` 中，然后指定组件的 `target` 参数为组件布局的选择器即可：
+将组件的布局预先写在 `<body></body>` 中，然后在组件配置参数中指定组件的 `target` 参数为组件布局的选择器即可：
 
 ```html
 <body>
@@ -63,7 +63,7 @@ var MyComponent = sugar.Component.extend({
 });
 ```
 
-注意：这种组件布局形式适用于单个功能组件，不支持复用和继承
+注意：这种组件布局形式适用于单个功能组件，这种情况的组件不支持复用和继承。
 
 
 ## 使用 MVVM 模式
@@ -116,4 +116,4 @@ MVVM 编译后的结果：
 </body>
 ```
 
-更多 MVVM 指令参考[MVVM指令系统]()
+更多 MVVM 指令参考 [MVVM 指令系统](/tangbc/sugar/wiki/MVVM-Directives)

@@ -1,6 +1,6 @@
-`mvvm.js` 是一个非常轻量的 mvvm 库，指令系统功能齐全，能满足基本的 mvvm 模式开发需求。 **`mvvm` 对 `sugar` 没有任何依赖，如果只需要 mvvm 的功能而不需要组件模块化可直接使用 mvvm.js ~**
+`mvvm.js` 是一个非常轻量的 mvvm 库，指令系统功能齐全，能满足基本的 mvvm 模式开发需求。 **`mvvm` 对 `sugar` 没有任何依赖，如果只需要 mvvm 的功能而不需要组件模块化可直接使用**
 
-mvvm.js 的源代码都放在 `src/mvvm/` 目录下：
+`mvvm.js` 占了整个 `sugar` 的 80% ，源代码都放在 `src/mvvm/` 目录下：
 
 * `index.js` mvvm 入口/构造函数
 * `compiler.js` 指令编译模块
@@ -12,28 +12,28 @@ mvvm.js 的源代码都放在 `src/mvvm/` 目录下：
 
 ### 支持的指令列表：
 
-* [v-el](#v-el)
-* [v-text](#v-text)
-* [v-html](#v-html)
-* [v-show](#v-show)
-* [v-if](#v-if)
-* [v-else](#v-else)
-* [v-model](#v-model)
-	* [text & textarea](#v-model-for-text-&-textarea)
-	* [radio](#v-model-for-radio)
-	* [checkbox](#v-model-for-checkbox)
-	* [select](#v-model-for-select)
-* [v-bind](#v-bind)
-	* [class](#v-bind:class)
-	* [style](#v-bind:style)
-* [v-on](#v-on)
-* [v-for](#v-for)
-* [v-pre](#v-pre)
+* [v-el](/tangbc/sugar/wiki/MVVM-Directives#v-el)
+* [v-text](/tangbc/sugar/wiki/MVVM-Directives#v-text)
+* [v-html](/tangbc/sugar/wiki/MVVM-Directives#v-html)
+* [v-show](/tangbc/sugar/wiki/MVVM-Directives#v-show)
+* [v-if](/tangbc/sugar/wiki/MVVM-Directives#v-if)
+* [v-else](/tangbc/sugar/wiki/MVVM-Directives#v-else)
+* [v-model](/tangbc/sugar/wiki/MVVM-Directives#v-model)
+	* [text & textarea](/tangbc/sugar/wiki/MVVM-Directives#v-model-for-text--textarea)
+	* [radio](/tangbc/sugar/wiki/MVVM-Directives#v-model-for-radio)
+	* [checkbox](/tangbc/sugar/wiki/MVVM-Directives#v-model-for-checkbox)
+	* [select](/tangbc/sugar/wiki/MVVM-Directives#v-model-for-select)
+* [v-bind](/tangbc/sugar/wiki/MVVM-Directives#v-bind)
+	* [class](/tangbc/sugar/wiki/MVVM-Directives#v-bindclass)
+	* [style](/tangbc/sugar/wiki/MVVM-Directives#v-bindstyle)
+* [v-on](/tangbc/sugar/wiki/MVVM-Directives#v-on)
+* [v-for](/tangbc/sugar/wiki/MVVM-Directives#v-for)
+* [v-pre](/tangbc/sugar/wiki/MVVM-Directives#v-pre)
 
 指令名称采用 `v-` 的缩写主要是因为 `v` 是 `view` 的首字母，代表着视图指令，还有就是，我也是个 vue 粉 :-)
 
 
-## 1. 定义一个 mvvm 实例
+## 独立使用 MVVM
 ```javascript
 /*
  * element 接受一个 DOM 元素，作为编译的目标元素 <必选>
@@ -77,3 +77,5 @@ vm.reset();
 // deep 为 true 时则会观察深层的变化，比如 v-for 数组的所有子项的变化
 vm.watch('title', callback, deep);
 ```
+
+指令的细节参看 [MVVM 指令系统](/tangbc/sugar/wiki/MVVM-Directives)
