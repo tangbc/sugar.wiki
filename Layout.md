@@ -1,11 +1,11 @@
 ## 组件布局
 
-`sugar` 的组件布局有三种形式：直接布局、外部模板布局和文档原有模板布局。
+`sugar` 的组件布局有三种形式：字符串布局、外部模板布局和文档原有模板布局。
 
 
-### 直接布局
+### 字符串布局
 
-直接把布局字符串放到配置参数 `html` 即可：
+直接把布局字符串当做配置参数 `html` 的值传入即可：
 
 ```javascript
 var MyComponent = sugar.Component.extend({
@@ -20,20 +20,20 @@ var MyComponent = sugar.Component.extend({
 
 ### 外部模板布局
 
-将模板的静态文件地址放到配置参数 `template` 即可，`sugar` 用 Ajax 请求模板地址，将返回的结果添加到布局中，另外，可以用 `tplParam` 来添加请求的参数：
+将模板的静态文件地址放到配置参数 `template` 即可，`sugar` 内部使用 Ajax 请求模板地址，将返回的结果添加到布局中，另外，可以用 `tplParam` 来添加请求的参数：
 
 ```javascript
 var MyComponent = sugar.Component.extend({
 	init: function (config) {
 		config = this.cover(config, {
-			'template': 'tpl/component.html',
+			'template': 'path/to/component.html',
 			'tplParam': Date.now
 		});
 		this.Super('init', arguments);
 	}
 });
 ```
-tpl/component.html 文件：
+path/to/component.html 文件：
 
 ```html
 <h1>title</h1>
@@ -43,7 +43,7 @@ tpl/component.html 文件：
 
 ## 文档原有模板
 
-将组件的布局预先写在 `<body></body>` 中，然后在组件配置参数中指定组件的 `target` 参数为组件布局的选择器即可：
+将组件的布局预先写在 `<body></body>` 中，然后在组件配置参数中指定 `target` 参数为组件布局的选择器即可：
 
 ```html
 <body>
@@ -63,12 +63,12 @@ var MyComponent = sugar.Component.extend({
 });
 ```
 
-注意：这种组件布局形式适用于单个功能组件，这种情况的组件不支持复用和继承。
+注意：这种组件布局形式适用于单个功能组件，这种布局形式的组件不支持复用和继承。
 
 
 ## 使用 MVVM 模式
 
-MVVM 在 `sugar` 中是一个独立的功能库，实现数据绑定 + 视图刷新的功能。在组件内部使用 MVVM 只要指定数据模型字段 `model` 即可：
+MVVM 在 `sugar` 中是一个独立的功能库，实现数据绑定 + 视图刷新的功能。在组件内部使用 MVVM 只要指定数据模型字段参数 `model` 即可：
 
 ```html
 <body>

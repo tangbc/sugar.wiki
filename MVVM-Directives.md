@@ -1,5 +1,5 @@
 ##MVVM 指令系统
-<u>**以下所有指令的使用都可以在 [jsfiddle](https://jsfiddle.net/tangbc/t4b9r4np/2/) 进行预览或修改**</u>
+<u>**以下所有指令的使用都可以在 [jsfiddle](https://jsfiddle.net/tangbc/t4b9r4np/2/) 进行预览或修改测试**</u>
 
 ### v-el
 * 说明：
@@ -12,7 +12,7 @@
   <div v-el="elm"></div>
   ```
   ```javascript
-  vm.$.$els.elm.textContent = 'hello mvvm~';
+  vm.$data.$els.elm.textContent = 'hello mvvm~';
   ```
 
 
@@ -42,7 +42,7 @@
 ### v-show
 * 说明：
 
-	根据指令的值（布尔值）来切换显示/隐藏元素 `CSS` 的 `display` 值，隐藏统一设为 `none` 显示的时候如果元素有行内样式设置了 `display` ，将自动切换回原来所定义的值，切换过程仍旧在文档中保留该元素，`v-show` 可以添加一个 `v-else` 兄弟节点进行 toggle 切换
+	根据指令的值（Boolean）来切换显示/隐藏元素的 `style.display` 值，隐藏统一设为 `none` 由隐藏变更为显示状态的时候如果元素有行内样式设置了 `display` 的显示值将自动切换回原来的行内值，切换过程仍旧在文档中保留该元素，`v-show` 可以添加一个 `v-else` 兄弟节点进行 toggle 切换
 
 * 示例：
 	```html
@@ -55,7 +55,7 @@
 ### v-if
 * 说明：
 
-	根据指令的值（布尔值）切换渲染元素，在切换时元素及它的数据绑定将会被销毁并重建，切换过程将会从文档移除该元素的所有子节点，`v-if` 也可以添加一个 `v-else` 兄弟节点进行 toggle 切换
+	根据指令的值（Boolean）切换渲染元素，在切换时元素及它的数据绑定将会被销毁或重建，切换过程将会从文档移除该元素的所有子节点，`v-if` 也可以添加一个 `v-else` 兄弟节点进行 toggle 切换
 
 * 示例：与 `v-show` 用法相同
 
@@ -193,7 +193,7 @@
 	<div v-bind:id="vid"></div>
 	```
 
-	绑定多个属性的 Json 结构：
+	绑定多个属性的 JSON 结构：
 	```html
 	<div v-bind="{'id': vid, 'data-id': vdid, 'class': classObject, 'style': styleObject}"></div>
 	```
@@ -201,15 +201,17 @@
 ### v-bind:class
 * 示例：
 
-	绑定 `class` 到一个字段，通过 vm.$.cls = 'class-a' 切换 classname：
+	绑定 `class` 到一个字段，通过 vm.$data.cls = 'class-a' 切换 classname：
 	```html
 	<div class="static" v-bind:class="cls"></div>
 	```
 
 	绑定 `class` 到一个数组：
 	```javascript
-	'classA': 'oneClass',
-	'classB': 'twoClass'
+	{
+		'classA': 'oneClass',
+		'classB': 'twoClass'
+	}
 	```
 	```html
 	<div v-bind:class="[classA, classB]"></div>
@@ -226,7 +228,7 @@
 	<div v-bind:class="classObject"></div>
 	```
 
-	绑定多个 `class` 的 Json 结构：
+	绑定多个 `class` 的 JSON 结构：
 	```html
 	<div v-bind:class="{'class-a': isA, 'class-b': isB}"></div>
 	```
@@ -245,7 +247,7 @@
 	<div v-bind:style="styleObject"></div>
 	```
 
-	绑定 `style` 的 Json 结构：
+	绑定 `style` 的 JSON 结构：
 	```html
 	<div v-bind:style="{'display': vdsp, 'border': vbrd, 'padding': vpd}"></div>
 	```
@@ -253,9 +255,9 @@
 ### v-on
 * 说明：
 
-	事件的绑定方式是 `addEventListener` 支持4种事件修饰符：只在当前元素触发 `.self` 、 阻止冒泡 `.stop` 、 阻止默认事件 `.prevent` 和 使用捕获 `.capture` 可以指定事件回调的参数(默认为原生事件对象 e )，比如 `$event` 替换为 e
+	为元素绑定事件。事件的绑定方式是 `addEventListener` 支持4种事件修饰符：只在当前元素触发 `.self` 、 阻止冒泡 `.stop` 、 阻止默认事件 `.prevent` 和 使用捕获 `.capture` 可以指定事件回调的参数(默认为原生事件对象 e )，比如 `$event` 替换为 e
 
-	此外 `v-on` 还支持为键盘指定键值来限定触发事件，只需在事件后面加上指定的 `keyCode` 即可
+	`v-on` 还支持为键盘指定键值来限定触发事件，只需在事件后面加上指定的 `keyCode` 即可
 
 * 示例：
 
@@ -288,7 +290,7 @@
 
 	构建基于源数据重复的动态列表，语法为: `alias in iterator` 支持 `push, pop, shift, unshift, splice, sort, reverse` 数组操作，支持下标操作，支持内嵌指令，嵌套 v-for ，在循环体中 `$index` 用在其他指令将会替换为当前选项的下标（Number）
 
-	列表数组操作中 `push, pop, shift, unshift, splice` 会进行差异比对尽量少的 dom 操作来更新列表视图（部分更新），而 `sort, reverse` 以及替换整个数组时将会重新编译整个 vfor 循环列表
+	列表数组操作中 `push, pop, shift, unshift, splice` 会进行差异比对尽量少的 dom 操作来更新列表视图（部分更新），而 `sort, reverse` 以及替换整个数组时将会重新编译整个 vfor 循环列表（暂时没做片段缓存）
 
 	另外，观察数组添加了两个很有用的方法: `$set(index, value)` 和 `$remove(item)` 方便数组的设值和删除
 

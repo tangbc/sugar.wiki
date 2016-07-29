@@ -1,6 +1,6 @@
 ## 组件的消息通信
 
-组件通信对解决复杂的交互也有很大的用处，`sugar` 支持冒泡通信(fire)、广播通信(broadcast)、点对点通信(notify) 和全局广播通信(globalCast) 4 种通信方式，这四种通信方式能解决大部分的组件通信需求。
+组件通信对解决复杂的交互也有很大的用处，`sugar` 支持冒泡通信(fire)、广播通信(broadcast)、一对一通信(notify) 和全局广播通信(globalCast) 4 种通信方式，这四种通信方式能解决大部分的组件通信需求。
 
 
 消息的接收统一在组件内部用 `on` + 消息名称首字母大写的函数方法来接收（如：`onMessage`）。
@@ -61,7 +61,7 @@ var ComponentThree = sugar.Component.extend({
 
 ### 广播通信 broadcast
 
-广播通信也要求通信的组件之间是“父子关系”，但广播通信与冒泡通信的消息流动机制相反，消息由父组件发出，每个子组件接收，并且消息会“广播到”到每一个子组件的子组件：
+广播通信也要求通信的组件之间是“父子关系”，但广播通信与冒泡通信的消息流动机制相反，消息由父组件发出，每个子组件接收，并且消息会广播到到每一个子组件的子组件：
 
 ```javascript
 var ComponentOne = sugar.Component.extend({
@@ -109,15 +109,16 @@ var ComponentThree = sugar.Component.extend({
 ```
 
 
-### 点对点通信 notify
+### 一对一通信 notify
 
-冒泡和广播通信都要求通信组件之间是父子关系，而点对点通信 `notify` 则可用于任意两个有关系或没关系组件之间的通信。通信的依据是组件创建时的名称（同一层级的组件名称是不允许重复的）
+冒泡和广播通信都要求通信组件之间是父子关系，而一对一通信 `notify` 则可用于任意两个有关系或没关系组件之间的通信。通信的依据是组件创建时的名称（同一层级的组件的名称是不允许重复的）
 
 ```javascript
 var SubComponent = sugar.Component.extend({
 	init: function () {
 		// 参数配置
 	},
+	// 从 ComponentB 发来的消息
 	onMsgToSubComponent: function (msg) {
 		console.log(msg.param); // 456
 	}
@@ -133,6 +134,7 @@ var ComponentA = sugar.Component.extend({
 			}
 		});
 	},
+	// 从 ComponentB 发来的消息
 	onMsgToComponentA: function (msg) {
 		console.log(msg.param); // 123
 	}
@@ -151,8 +153,8 @@ var ComponentB = sugar.Component.extend({
 		// 也可以传入组件实例进行通信：
 		// this.notify(compA, 'msgToComponentA', 123);
 
-		// 与 ComponentA 的 子组件 SubComponent 通信
-		// 由于是 ComponentA 的子组件，所以需要指定组件的路径层级，用 `.` 分割
+		// 与 ComponentA 的子组件 SubComponent 通信
+		// 由于是 ComponentA 的子组件，所以需要指定组件的路径层级，用 . 分割
 		this.notify('componentA.Sub', 'msgToComponentA', 123);
 		// 也可以传实例进行通信：
 		// this.notify(compA.getChild('Sub'), 'msgToComponentA', 123);
@@ -163,10 +165,10 @@ var ComponentB = sugar.Component.extend({
 
 ### 全局广播通信 globalCast
 
-顾名思义，全局广播通信是向所有组件发送消息，这个方法只挂载在 `sugar.core` 实例上。一个使用场景比如用户的登入和登出状态发生了改变，可以很方便的使用 `globalCast` 来通知所有组件，从而更新组件内部对于登入和登出的数据和信息。
+顾名思义，全局广播通信是向所有组件发送消息，这个方法只挂载在 `sugar.core` 实例上（`sugar.core` 实际上是一个只有组件系统而没有视图的顶级模块实例）。一个使用场景比如用户的登入和登出状态发生了改变，可以很方便的使用 `globalCast` 来通知所有组件，从而更新组件内部对于登入和登出的数据和信息。
 
 ```javascript
-var user = 'xxx';
+var user = 'Kobe';
 sugar.core.globalCast('userLogin', user);
 
 sugar.core.globalCast('userLogout', user);

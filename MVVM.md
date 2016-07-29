@@ -1,4 +1,4 @@
-`mvvm.js` 是一个非常轻量的 mvvm 库，指令系统功能齐全，能满足基本的 mvvm 模式开发需求。 **`mvvm` 对 `sugar` 没有任何依赖，如果只需要 mvvm 的功能而不需要组件模块化可直接使用**
+`mvvm.js` 是一个非常轻量的 mvvm 库， **`mvvm` 对 `sugar` 没有任何依赖，指令系统功能齐全，能满足基本的 mvvm 模式开发需求。
 
 `mvvm.js` 占了整个 `sugar` 的 80% ，源代码都放在 `src/mvvm/` 目录下：
 
@@ -48,7 +48,7 @@ var vm = new MVVM(element, {
 /*
  * vm 实例的属性和方法
  */
-vm.$ 为数据模型对象
+vm.$data 为数据模型对象
 
 // 返回 初始标题
 vm.get('title');

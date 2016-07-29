@@ -52,12 +52,12 @@ sugar.core.create('empty-component', sugar.Component, {
 </body>
 ...
 ```
-实例化后只有一个空的 div（组件默认的元素标签），这样其实没有任何用处，所以应该通过 sugar.Component.extend 来定义需要实现业务逻辑的视图组件。
+实例化后只有一个空的 div（组件默认的元素标签），这样其实没有任何用处，所以应该通过 `sugar.Component.extend` 来定义需要实现业务逻辑的视图组件。
 
 
 ### 组件的基础方法和参数
 
-`init` 是组件定义必须的一个方法，该方法通配置参数实现组件形态和初始数据的定义，`sugar.Component` 预定义的参数有：
+`init` 是组件定义必须的一个方法，该方法通过配置参数实现组件形态和初始数据的定义，预定义的参数有：
 
 ```javascript
 {
@@ -77,4 +77,4 @@ sugar.core.create('empty-component', sugar.Component, {
 }
 ```
 
-可以在定义组件时通过这些参数来定义组件的不同形态，`viewReady` 方法将会在组件视图全部渲染完成后调用
+可以在定义组件时通过改变这些参数的值来定义组件的不同形态，`viewReady` 方法将会在组件视图全部渲染完成后调用。
