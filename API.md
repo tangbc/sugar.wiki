@@ -39,32 +39,32 @@
 
 * 用法示例：
 
-		```javascript
-		// 定义 header 视图组件
-		var Header = sugar.Component.extend({
-			// viewReady 为每个视图组件创建完毕后默认调用的方法
-			viewReady: function() {
-				var parent = this.getParent(); // => Page实例
-			}
-		});
+	```javascript
+	// 定义 header 视图组件
+	var Header = sugar.Component.extend({
+		// viewReady 为每个视图组件创建完毕后默认调用的方法
+		viewReady: function() {
+			var parent = this.getParent(); // => Page实例
+		}
+	});
 
-		// 定义页面视图组件
-		var Page = sugar.Component.extend({
-			viewReady: function() {
-				// 创建头部模块
-				this.create('header', Header, {
-					// 创建header模块的配置参数
-				});
+	// 定义页面视图组件
+	var Page = sugar.Component.extend({
+		viewReady: function() {
+			// 创建头部模块
+			this.create('header', Header, {
+				// 创建header模块的配置参数
+			});
 
-				var parent = this.getParent(); // => sugar.core实例
-			}
-		});
+			var parent = this.getParent(); // => sugar.core实例
+		}
+	});
 
-		var main = sugar.core.create('page', Page, {
-			// 模块配置参数
-		});
-		var parent = main.getParent(); // => null
-		```
+	var main = sugar.core.create('page', Page, {
+		// 模块配置参数
+	});
+	var parent = main.getParent(); // => null
+	```
 
 
 #### `getChild(name)` 获取当前模块实例的指定子模块实例
@@ -79,22 +79,22 @@
 
 * 用法示例：
 
-		```javascript
-		// 定义 header 视图组件
-		var Header = sugar.Component.extend({/* 定义视图组件…… */});
+	```javascript
+	// 定义 header 视图组件
+	var Header = sugar.Component.extend({/* 定义视图组件…… */});
 
-		// 定义页面视图组件
-		var Page = sugar.Component.extend({
-			viewReady: function() {
-				// 创建头部模块
-				this.create('header', Header, {
-					// 创建header模块的配置参数
-				});
+	// 定义页面视图组件
+	var Page = sugar.Component.extend({
+		viewReady: function() {
+			// 创建头部模块
+			this.create('header', Header, {
+				// 创建header模块的配置参数
+			});
 
-				var head = this.getChild('header'); // => header模块实例
-			}
-		});
-		```
+			var head = this.getChild('header'); // => header模块实例
+		}
+	});
+	```
 
 
 #### `getChilds(returnArray)` 获取当前模块实例的所有子模块实例
@@ -109,37 +109,37 @@
 
 * 用法示例：
 
-		```javascript
-		// 定义 header 视图组件
-		var Header = sugar.Component.extend({/* …… */});
+	```javascript
+	// 定义 header 视图组件
+	var Header = sugar.Component.extend({/* …… */});
 
-		// 定义 footer 视图组件
-		var Footer = sugar.Component.extend({/* …… */});
+	// 定义 footer 视图组件
+	var Footer = sugar.Component.extend({/* …… */});
 
-		// 定义 sidebar 视图组件
-		var Sidebar = sugar.Component.extend({/* …… */});
+	// 定义 sidebar 视图组件
+	var Sidebar = sugar.Component.extend({/* …… */});
 
-		// 定义页面模块类
-		var Page = sugar.Component.extend({
-			viewReady: function() {
-				// 创建三个子模块
-				this.create('header', Header);
-				this.create('footer', Footer);
-				this.create('sidebar', Sidebar);
+	// 定义页面模块类
+	var Page = sugar.Component.extend({
+		viewReady: function() {
+			// 创建三个子模块
+			this.create('header', Header);
+			this.create('footer', Footer);
+			this.create('sidebar', Sidebar);
 
-				var chids = this.getChilds();
-				/*  {
-						'header' : Object
-						'footer' : Object
-						'sidebar': Object
-					}
-				 */
+			var chids = this.getChilds();
+			/*  {
+					'header' : Object
+					'footer' : Object
+					'sidebar': Object
+				}
+			 */
 
-				var chids = this.getChilds(true);
-				// [header, footer, sidebar]
-			}
-		});
-		```
+			var chids = this.getChilds(true);
+			// [header, footer, sidebar]
+		}
+	});
+	```
 
 #### `fire(name, param, callback)` 模块通信：冒泡方式发送消息
 
@@ -155,48 +155,48 @@
 
 * 用法示例：
 
-		```javascript
-		// 定义导航视图组件
-		var Nav = sugar.Component.extend({
-			viewReady: function() {
-				// 向父模块发送消息，将会冒泡到每一层父模块
-				this.fire('navCreated', 123);
-			},
-			// 默认接收消息方法用on + 消息名首字母大写，以区分其他类型的方法
-			// 消息会从本模块开始触发接收方法
-			onNavCreated: function(ev) {
-				// ev.param => 123
-			}
-		});
+	```javascript
+	// 定义导航视图组件
+	var Nav = sugar.Component.extend({
+		viewReady: function() {
+			// 向父模块发送消息，将会冒泡到每一层父模块
+			this.fire('navCreated', 123);
+		},
+		// 默认接收消息方法用on + 消息名首字母大写，以区分其他类型的方法
+		// 消息会从本模块开始触发接收方法
+		onNavCreated: function(ev) {
+			// ev.param => 123
+		}
+	});
 
-		// 定义 Header 视图组件
-		var Header = sugar.Component.extend({
-			viewReady: function() {
-				// 创建导航
-				this.create('nav', Nav);
-			},
-			// Header 是 Nav 的父模块，能接收到 navCreated 消息
-			onNavCreated: function(ev) {
-				// ev.param => 123
-				// return false // 假如在这里返回false，则不会将消息冒泡到Header的父模块Page中
-			}
-		});
+	// 定义 Header 视图组件
+	var Header = sugar.Component.extend({
+		viewReady: function() {
+			// 创建导航
+			this.create('nav', Nav);
+		},
+		// Header 是 Nav 的父模块，能接收到 navCreated 消息
+		onNavCreated: function(ev) {
+			// ev.param => 123
+			// return false // 假如在这里返回false，则不会将消息冒泡到Header的父模块Page中
+		}
+	});
 
-		// 定义 Page 模块
-		var Page = sugar.Component.extend({
-			viewReady: function() {
-				// 创建头部模块
-				this.create('header', Header);
-			},
-			// Page 是 Header 的父模块，也能接收到 navCreated 消息
-			onNavCreated: function(ev) {
-				// ev.param => 123
-				// 假如没有任何一层的消息return false，此消息还会将继续冒泡到Page的父模块，直到模块树的根
-			}
-		});
+	// 定义 Page 模块
+	var Page = sugar.Component.extend({
+		viewReady: function() {
+			// 创建头部模块
+			this.create('header', Header);
+		},
+		// Page 是 Header 的父模块，也能接收到 navCreated 消息
+		onNavCreated: function(ev) {
+			// ev.param => 123
+			// 假如没有任何一层的消息return false，此消息还会将继续冒泡到Page的父模块，直到模块树的根
+		}
+	});
 
-		// 以上，消息的传递顺序为子模块->父模块：Nav -> Header -> Page
-		```
+	// 以上，消息的传递顺序为子模块->父模块：Nav -> Header -> Page
+	```
 
 
 #### `broadcast(name, param, callback)` 模块通信：向下广播方式发送消息
@@ -213,56 +213,56 @@
 
 * 用法示例：
 
-		```javascript
-		// 定义导航视图组件
-		var Nav = sugar.Component.extend({
-			// Nav 是 Header 的子模块，能接收到 pageReady 消息
-			onPageReady: function(ev) {
-				// ev.param => 456
-			}
-		});
+	```javascript
+	// 定义导航视图组件
+	var Nav = sugar.Component.extend({
+		// Nav 是 Header 的子模块，能接收到 pageReady 消息
+		onPageReady: function(ev) {
+			// ev.param => 456
+		}
+	});
 
-		// 定义 LOGO 视图组件
-		var LOGO = sugar.Component.extend({
-			// LOGO 是 Header 的子模块，能接收到 pageReady 消息
-			onPageReady: function(ev) {
-				// ev.param => 456
-			}
-		});
+	// 定义 LOGO 视图组件
+	var LOGO = sugar.Component.extend({
+		// LOGO 是 Header 的子模块，能接收到 pageReady 消息
+		onPageReady: function(ev) {
+			// ev.param => 456
+		}
+	});
 
-		// 定义 Header 子模块
-		var Header = sugar.Component.extend({
-			viewReady: function() {
-				// 创建导航
-				this.create('nav', Nav);
-				// 创建 LOGO
-				this.create('logo', LOGO);
-			},
-			// Header 是 Page 的子模块，能接收到 pageReady 消息
-			onPageReady: function(ev) {
-				// ev.param => 456
-				// return false // 假如在这里返回false，则不会将消息继续广播到Header的子模块Nav和LOGO中
-			}
-		});
+	// 定义 Header 子模块
+	var Header = sugar.Component.extend({
+		viewReady: function() {
+			// 创建导航
+			this.create('nav', Nav);
+			// 创建 LOGO
+			this.create('logo', LOGO);
+		},
+		// Header 是 Page 的子模块，能接收到 pageReady 消息
+		onPageReady: function(ev) {
+			// ev.param => 456
+			// return false // 假如在这里返回false，则不会将消息继续广播到Header的子模块Nav和LOGO中
+		}
+	});
 
-		// 定义 Page 模块
-		var Page = sugar.Component.extend({
-			viewReady: function() {
-				// 创建头部模块
-				this.create('header', Header);
+	// 定义 Page 模块
+	var Page = sugar.Component.extend({
+		viewReady: function() {
+			// 创建头部模块
+			this.create('header', Header);
 
-				// 向所有子模块发送广播消息
-				this.broadcast('pageReady', 456);
-			},
-			// 默认接收消息方法用 on + 消息名首字母大写，以区分其他类型的方法
-			// 消息会从本模块开始触发接收方法
-			onPageReady: function(ev) {
-				// ev.param => 456
-			}
-		});
+			// 向所有子模块发送广播消息
+			this.broadcast('pageReady', 456);
+		},
+		// 默认接收消息方法用 on + 消息名首字母大写，以区分其他类型的方法
+		// 消息会从本模块开始触发接收方法
+		onPageReady: function(ev) {
+			// ev.param => 456
+		}
+	});
 
-		// 以上，消息的传递顺序为父模块->子模块：Page -> Header -> Nav、LOGO
-		```
+	// 以上，消息的传递顺序为父模块->子模块：Page -> Header -> Nav、LOGO
+	```
 
 
 #### `notify(receiver, name, param, callback)` 模块通信：向指定的模块发送消息
@@ -282,21 +282,21 @@
 
 * 用法示例：
 
-		```javascript
-		var PageA = sugar.Component.extend({
-			viewReady: function() {
-				this.notify('page_b', 'helloFromA', 'Are you ok?');
-			}
-		});
+	```javascript
+	var PageA = sugar.Component.extend({
+		viewReady: function() {
+			this.notify('page_b', 'helloFromA', 'Are you ok?');
+		}
+	});
 
-		var PageB = sugar.Component.extend({
-			onHelloFromA: function(ev) {
-				// ev.param => 'Are you ok?'
-			}
-		});
+	var PageB = sugar.Component.extend({
+		onHelloFromA: function(ev) {
+			// ev.param => 'Are you ok?'
+		}
+	});
 
-		sugar.core.create('page_b', PageB);
-		```
+	sugar.core.create('page_b', PageB);
+	```
 
 
 #### `destroy(notify)` 模块销毁
@@ -313,13 +313,13 @@
 
 * 用法示例：
 
-		```javascript
-		var Page = sugar.Component.extend({/* …… */});
+	```javascript
+	var Page = sugar.Component.extend({/* …… */});
 
-		var page = sugar.core.create('page', Page);
+	var page = sugar.core.create('page', Page);
 
-		page.destroy(); // page => null
-		```
+	page.destroy(); // page => null
+	```
 
 
 ### 2. core 实例方法
@@ -376,50 +376,50 @@ Component 类继承于 Module 类，所以 Component 的实例也有基础模块
 
 * 用法示例：
 
-		```javascript
-		// 这里的 Page 只是定义一个 Page 类（生成函数），这个 Page 类是继承于 Component 类的
-		var Page = sugar.Component.extend({
-			init: function(config) {
-				// sugar.cover(子, 父)：子模块覆盖父模块参数
-				config = sugar.cover(config, {
-					'target'  : document.querySelector('body'), // 模块插入的目标容器
-					'class'   : 'page-main',
-					'tag'     : 'div',
-					'html'    : 'I am page main',
-					'cbRender': 'afterRender'
-				});
+	```javascript
+	// 这里的 Page 只是定义一个 Page 类（生成函数），这个 Page 类是继承于 Component 类的
+	var Page = sugar.Component.extend({
+		init: function(config) {
+			// sugar.cover(子, 父)：子模块覆盖父模块参数
+			config = sugar.cover(config, {
+				'target'  : document.querySelector('body'), // 模块插入的目标容器
+				'class'   : 'page-main',
+				'tag'     : 'div',
+				'html'    : 'I am page main',
+				'cbRender': 'afterRender'
+			});
 
-				// Super 方法为调用父类方法，这里就是调用 sugar.Component.init(config)
-				this.Super('init', [config]);
-			},
-			afterRender: function() {
-				console.log('视图渲染完成，模块可以做后续处理了！');
-			}
-		});
+			// Super 方法为调用父类方法，这里就是调用 sugar.Component.init(config)
+			this.Super('init', [config]);
+		},
+		afterRender: function() {
+			console.log('视图渲染完成，模块可以做后续处理了！');
+		}
+	});
 
-		/*
-		 *	需要注意的是：当调用模块创建方法时才会生成 Page 的一个实例
-		 *	定义一个 Page 类，可以生成 N 个 Page 的实例
-		 */
-		var page1 = sugar.core.create('page1', Page);
-		// page1 的 DOM 呈现为：<div class="page-main">I am page main</div>
+	/*
+	 *	需要注意的是：当调用模块创建方法时才会生成 Page 的一个实例
+	 *	定义一个 Page 类，可以生成 N 个 Page 的实例
+	 */
+	var page1 = sugar.core.create('page1', Page);
+	// page1 的 DOM 呈现为：<div class="page-main">I am page main</div>
 
-		var page2 = sugar.core.create('page2', Page, {
-			'class': 'page2-main',
-			'tag'  : 'p'
-		});
-		// page2 的 DOM 呈现为：<p class="page2-main">I am page main</p>
+	var page2 = sugar.core.create('page2', Page, {
+		'class': 'page2-main',
+		'tag'  : 'p'
+	});
+	// page2 的 DOM 呈现为：<p class="page2-main">I am page main</p>
 
-		var page3 = sugar.core.create('page3', Page, {
-			'html': 'I am page3'
-		});
-		// page3 的 DOM 呈现为：<div class="page-main">I am page3</div>
+	var page3 = sugar.core.create('page3', Page, {
+		'html': 'I am page3'
+	});
+	// page3 的 DOM 呈现为：<div class="page-main">I am page3</div>
 
-		/*
-		 *	以上 page1、page2 和 page3 都是由 Page 生成的实例，可以通过配置不同参数使实例输出不同的形态
-		 *	实例之间功能完全相同并且相互独立互不影响
-		 */
-		```
+	/*
+	 *	以上 page1、page2 和 page3 都是由 Page 生成的实例，可以通过配置不同参数使实例输出不同的形态
+	 *	实例之间功能完全相同并且相互独立互不影响
+	 */
+	```
 
 
 #### `getConfig(name)` 获取模块配置
@@ -469,26 +469,26 @@ Component 类继承于 Module 类，所以 Component 的实例也有基础模块
 
 * 用法示例：
 
-		```javascript
-		var Page = sugar.Component.extend({
-			init: function(config) {
-				config = sugar.cover({
-					'target': document.querySelector('body')
-					'class' : 'page-main',
-					'tag'   : 'b',
-					'html'  : 'I am a page'
-				});
-				this.Super('init', arguments);
-			},
-			viewReady: function() {
-				var html = this.getConfig('html'); // 'I am a page'
+	```javascript
+	var Page = sugar.Component.extend({
+		init: function(config) {
+			config = sugar.cover({
+				'target': document.querySelector('body')
+				'class' : 'page-main',
+				'tag'   : 'b',
+				'html'  : 'I am a page'
+			});
+			this.Super('init', arguments);
+		},
+		viewReady: function() {
+			var html = this.getConfig('html'); // 'I am a page'
 
-				this.setConfig('html', 'I change my mind');
+			this.setConfig('html', 'I change my mind');
 
-				html = this.getConfig('html'); // 'I change my mind'
-			}
-		});
-		```
+			html = this.getConfig('html'); // 'I change my mind'
+		}
+	});
+	```
 
 
 
@@ -504,23 +504,23 @@ Component 类继承于 Module 类，所以 Component 的实例也有基础模块
 
 * 用法示例：
 
-		```javascript
-		var Page = sugar.Component.extend({
-			init: function(config) {
-				config = sugar.cover(config, {
-					'target': document.querySelector('body')
-					'class' : 'page',
-					'tag'   : 'p',
-					'html'  : '<div class="header"><div class="nav"></div></div>'
-				});
-				this.Super('init', arguments);
-			},
-			viewReady: function() {
-				var dom = this.el; // <p class="page">……</p>
-				var nav = this.query('.nav'); // <div class="nav"></div>
-			}
-		});
-		```
+	```javascript
+	var Page = sugar.Component.extend({
+		init: function(config) {
+			config = sugar.cover(config, {
+				'target': document.querySelector('body')
+				'class' : 'page',
+				'tag'   : 'p',
+				'html'  : '<div class="header"><div class="nav"></div></div>'
+			});
+			this.Super('init', arguments);
+		},
+		viewReady: function() {
+			var dom = this.el; // <p class="page">……</p>
+			var nav = this.query('.nav'); // <div class="nav"></div>
+		}
+	});
+	```
 
 
 #### `queryAll(selector)` 获取/查找视图组件的DOM元素
@@ -560,20 +560,20 @@ Component 类继承于 Module 类，所以 Component 的实例也有基础模块
 
 * 用法示例：
 
-		```javascript
-		var Page = sugar.Component.extend({
-			viewReady: function() {
-				var param = {'page': 1, 'limit': 10};
-				sugar.ajax.get('/article/list.php', param, this.dataBack);
+	```javascript
+	var Page = sugar.Component.extend({
+		viewReady: function() {
+			var param = {'page': 1, 'limit': 10};
+			sugar.ajax.get('/article/list.php', param, this.dataBack);
 
-				// 回调也可写成字符串形式：
-				sugar.ajax.get('/article/list.php', param, 'dataBack', this);
-			},
-			dataBack: function(err, data) {
-				// err 为请求错误或者服务器返回信息错误的对象，data 为请求成功的数据
-			}
-		});
-		```
+			// 回调也可写成字符串形式：
+			sugar.ajax.get('/article/list.php', param, 'dataBack', this);
+		},
+		dataBack: function(err, data) {
+			// err 为请求错误或者服务器返回信息错误的对象，data 为请求成功的数据
+		}
+	});
+	```
 
 
 #### `sugar.ajax.post(uri, param, callback, context)` Ajax POST 请求
