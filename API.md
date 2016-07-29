@@ -6,7 +6,8 @@
 #### `create(name, Class, config)` 同步创建子模块实例
 
 * 参数说明：
-	```
+
+	```javascript
 	{String}   name   <必选> [子模块名称]
 	{Function} Class  <必选> [用于创建子模块实例的类（生成函数），通常是继承于 sugar.Component 的类]
 	{Object}   config <可选> [子模块的配置参数]
@@ -69,7 +70,8 @@
 #### `getChild(name)` 获取当前模块实例的指定子模块实例
 
 * 参数说明：
-	```
+
+	```javascript
 	{String} name <必选> [子模块的名称]
 	```
 
@@ -98,7 +100,8 @@
 #### `getChilds(returnArray)` 获取当前模块实例的所有子模块实例
 
 * 参数说明：
-	```
+
+	```javascript
 	{Boolean} returnArray <可选> [返回的子模块集合是否是数组的形式，否则为映射对象形式]
 	```
 
@@ -141,7 +144,8 @@
 #### `fire(name, param, callback)` 模块通信：冒泡方式发送消息
 
 * 参数说明：
-	```
+
+	```javascript
 	{String}   name     <必选> [消息名称]
 	{Mix}      param    <可选> [消息参数（内容）]
 	{Function} callback <可选> [消息被接受者接收完毕后的回调函数]
@@ -198,7 +202,8 @@
 #### `broadcast(name, param, callback)` 模块通信：向下广播方式发送消息
 
 * 参数说明：
-	```
+
+	```javascript
 	{String}   name     <必选> [消息名称]
 	{Mix}      param    <可选> [消息参数（内容）]
 	{Function} callback <可选> [消息被接受者接收完毕后的回调函数]
@@ -263,7 +268,8 @@
 #### `notify(receiver, name, param, callback)` 模块通信：向指定的模块发送消息
 
 * 参数说明：
-	```
+
+	```javascript
 	{String}   receiver <必选> [接受消息的模块实例名称，有层级时以.分隔并且要求完整层级]
 	{String}   name     <必选> [消息名称]
 	{Mix}      param    <可选> [消息参数（内容）]
@@ -296,7 +302,8 @@
 #### `destroy(notify)` 模块销毁
 
 * 参数说明：
-	```
+
+	```javascript
 	{Boolean} notify <可选> [为 true 时，销毁后会向父模块发送 subDestroyed 消息]
 	```
 
@@ -321,7 +328,8 @@ core 是由 sugar 中的核心实例（继承于 Module 类），所以拥有以
 #### `get(name)` 获取顶层模块实例
 
 * 参数说明：
-	```
+
+	```javascript
 	{String} name <必选> [子模块的名称]
 	```
 
@@ -333,7 +341,8 @@ core 是由 sugar 中的核心实例（继承于 Module 类），所以拥有以
 #### `globalCast(name, param)` 模块通信：全局广播消息
 
 * 参数说明：
-	```
+
+	```javascript
 	{String} name  <必选> [消息名称]
 	{Mix}    param <可选> [消息参数（内容）]
 	```
@@ -355,7 +364,8 @@ Component 类继承于 Module 类，所以 Component 的实例也有基础模块
 #### `init(config, parent)` 视图组件状态/参数初始化
 
 * 参数说明：
-	```
+
+	```javascript
 	{Object} config [视图组件生成实例的配置参数，可以覆盖和拓展 Component 类的参数]
 	{Object} parent [父模块实例，没特殊需求基本上用不到]
 	```
@@ -415,7 +425,8 @@ Component 类继承于 Module 类，所以 Component 的实例也有基础模块
 #### `getConfig(name)` 获取模块配置
 
 * 参数说明：
-	```
+
+	```javascript
 	{String} name <可选> [获取指定的参数配置，不传则返回整个配置对象]
 	```
 
@@ -448,7 +459,8 @@ Component 类继承于 Module 类，所以 Component 的实例也有基础模块
 #### `setConfig(name, value)` 设置模块配置
 
 * 参数说明：
-	```
+
+	```javascript
 	{String} name  <必选> [需要设置的配置参数名]
 	{Mix}    value <必选> [设置的值，null则会删除该配置参数]
 	```
@@ -483,7 +495,8 @@ Component 类继承于 Module 类，所以 Component 的实例也有基础模块
 #### `query(selector)` 获取/查找视图组件的DOM元素
 
 * 参数说明：
-	```
+
+	```javascript
 	{String} selector <必选> [元素选择器]
 	```
 
@@ -513,7 +526,8 @@ Component 类继承于 Module 类，所以 Component 的实例也有基础模块
 #### `queryAll(selector)` 获取/查找视图组件的DOM元素
 
 * 参数说明：
-	```
+
+	```javascript
 	{String} selector <必选> [元素选择器]
 	```
 
@@ -534,7 +548,8 @@ Component 类继承于 Module 类，所以 Component 的实例也有基础模块
 #### `sugar.ajax.get(uri, param, callback, context)` Ajax GET 请求
 
 * 参数说明：
-	```
+
+	```javascript
 	{String}   uri      <必选> [请求地址]
 	{Object}   param    <可选> [请求参数]
 	{Function} callback <必选> [请求回调]
