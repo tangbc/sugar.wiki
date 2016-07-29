@@ -15,6 +15,7 @@
 * 返回值：创建成功后的子模块实例
 
 * 用法示例：
+
 	```javascript
 	// sugar.Component 为视图组件基础模块的类，继承于 sugar.Module ，用于定义视图组件
 
@@ -36,6 +37,7 @@
 * 返回值：父模块实例或 null，null 表示该模块是由 sugar.core 实例创建的顶层模块
 
 * 用法示例：
+
 		```javascript
 		// 定义 header 视图组件
 		var Header = sugar.Component.extend({
@@ -74,6 +76,7 @@
 * 返回值：子模块实例，不存在则返回null
 
 * 用法示例：
+
 		```javascript
 		// 定义 header 视图组件
 		var Header = sugar.Component.extend({/* 定义视图组件…… */});
@@ -102,6 +105,7 @@
 * 返回值：子模块集合
 
 * 用法示例：
+
 		```javascript
 		// 定义 header 视图组件
 		var Header = sugar.Component.extend({/* …… */});
@@ -146,6 +150,7 @@
 * 返回值：无
 
 * 用法示例：
+
 		```javascript
 		// 定义导航视图组件
 		var Nav = sugar.Component.extend({
@@ -202,6 +207,7 @@
 * 返回值：无
 
 * 用法示例：
+
 		```javascript
 		// 定义导航视图组件
 		var Nav = sugar.Component.extend({
@@ -269,6 +275,7 @@
 * 特殊说明：fire 和 broadcast 方式要求通信的模块之间存在父子关系，而 notify 方式可以用于任何两个模块之间的通信，并且不会在发送者实例上开始触发消息
 
 * 用法示例：
+
 		```javascript
 		var PageA = sugar.Component.extend({
 			viewReady: function() {
@@ -298,6 +305,7 @@
 * 特殊说明：模块在 destroy 在之前会调用当前模块的 beforeDestroy 方法，销毁后会调用 afterDestroy 方法
 
 * 用法示例：
+
 		```javascript
 		var Page = sugar.Component.extend({/* …… */});
 
@@ -333,6 +341,7 @@ core 是由 sugar 中的核心实例（继承于 Module 类），所以拥有以
 * 返回值：无
 
 * 用法示例：
+
 	```javascript
 	var user = 'xxx';
 	// 全局广播 userLogin，将触发系统模块树中所有的模块实例的 onUserLogin 方法
@@ -356,6 +365,7 @@ Component 类继承于 Module 类，所以 Component 的实例也有基础模块
 * 特殊说明：init 方法的作用是定义整个视图组件的初始状态、配置参数、MVVM 视图层初始化的，不建议在 init 方法里面含有任何业务逻辑的代码（虽然可以有）。视图组件在被创建成实例之后会默认调用 init 方法（详见 Module 的 create 方法实现）， init 方法会根据配置参数进行视图布局的渲染，在渲染完成后会调用 cbRender 参数指定的方法（默认为 viewReady ），业务逻辑比如事件绑定、数据加载等建议在 viewReady 中处理
 
 * 用法示例：
+
 		```javascript
 		// 这里的 Page 只是定义一个 Page 类（生成函数），这个 Page 类是继承于 Component 类的
 		var Page = sugar.Component.extend({
@@ -412,6 +422,7 @@ Component 类继承于 Module 类，所以 Component 的实例也有基础模块
 * 返回值：参数值或参数对象
 
 * 用法示例：
+
 	```javascript
 	var Page = sugar.Component.extend({
 		init: function(config) {
@@ -445,6 +456,7 @@ Component 类继承于 Module 类，所以 Component 的实例也有基础模块
 * 返回值：操作成功与否的Boolean
 
 * 用法示例：
+
 		```javascript
 		var Page = sugar.Component.extend({
 			init: function(config) {
@@ -478,6 +490,7 @@ Component 类继承于 Module 类，所以 Component 的实例也有基础模块
 * 返回值：DOMElement
 
 * 用法示例：
+
 		```javascript
 		var Page = sugar.Component.extend({
 			init: function(config) {
@@ -531,6 +544,7 @@ Component 类继承于 Module 类，所以 Component 的实例也有基础模块
 * 返回值：无
 
 * 用法示例：
+
 		```javascript
 		var Page = sugar.Component.extend({
 			viewReady: function() {
@@ -558,7 +572,8 @@ Component 类继承于 Module 类，所以 Component 的实例也有基础模块
 
 * 返回值：无
 
-* 用法示例：（参照 get 请求）
+* 用法示例：
+（参照 get 请求）
 
 
 ### 5. util 工具库
