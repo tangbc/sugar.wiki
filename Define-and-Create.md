@@ -14,7 +14,7 @@ var MyComponent = sugar.Component.extend({
 		});
 		this.Super('init', arguments);
 	},
-	afterBuild: function () {
+	afterRender: function () {
 		// 组件渲染完毕
 	}
 });
@@ -73,8 +73,8 @@ sugar.core.create('empty-component', sugar.Component, {
 	'tplParam': null,       // 模板拉取请求参数
 	'model'   : null,       // mvvm 数据模型对象
 	'childs'  : null,       // 子组件注册对象
-	'cbRender': 'afterBuild' // 视图渲染完成后的回调函数
+	'cbRender': 'afterRender' // 视图渲染完成后的回调函数
 }
 ```
 
-可以在定义组件时通过改变这些参数的值来定义组件的不同形态，`afterBuild` 方法将会在组件视图全部渲染完成后调用。
+可以在定义组件时通过改变这些参数的值来定义组件的不同形态，`afterRender` 方法将会在组件视图全部渲染完成后调用。
