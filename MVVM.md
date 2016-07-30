@@ -1,4 +1,4 @@
-`mvvm.js` 是一个非常轻量的 mvvm 库， **`mvvm` 对 `sugar` 没有任何依赖，指令系统功能齐全，能满足基本的 mvvm 模式开发需求。
+`mvvm.js` 是一个非常轻量的 mvvm 库， **`mvvm` 对 `sugar` 没有任何依赖**，指令系统功能齐全，能满足基本的 mvvm 模式开发需求。
 
 `mvvm.js` 占了整个 `sugar` 的 80% ，源代码都放在 `src/mvvm/` 目录下：
 
