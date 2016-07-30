@@ -22,7 +22,7 @@ var ShowGreet = sugar.Component.extend({
 	init: function (config) {
 		config = this.cover(config, {
 			'class': 'show-text',
-			'html' : 'hello world!'
+			'view' : 'hello world!'
 		});
 		this.Super('init', arguments);
 	}

@@ -42,15 +42,15 @@
 	```javascript
 	// 定义 header 视图组件
 	var Header = sugar.Component.extend({
-		// viewReady 为每个视图组件创建完毕后默认调用的方法
-		viewReady: function () {
+		// afterRender 为每个视图组件创建完毕后默认调用的方法
+		afterRender: function () {
 			var parent = this.getParent(); // => Page实例
 		}
 	});
 
 	// 定义页面视图组件
 	var Page = sugar.Component.extend({
-		viewReady: function () {
+		afterRender: function () {
 			// 创建头部模块
 			this.create('header', Header, {
 				// 创建header模块的配置参数
@@ -85,7 +85,7 @@
 
 	// 定义页面视图组件
 	var Page = sugar.Component.extend({
-		viewReady: function () {
+		afterRender: function () {
 			// 创建头部模块
 			this.create('header', Header, {
 				// 创建header模块的配置参数
@@ -121,7 +121,7 @@
 
 	// 定义页面模块类
 	var Page = sugar.Component.extend({
-		viewReady: function () {
+		afterRender: function () {
 			// 创建三个子模块
 			this.create('header', Header);
 			this.create('footer', Footer);
@@ -158,7 +158,7 @@
 	```javascript
 	// 定义导航视图组件
 	var Nav = sugar.Component.extend({
-		viewReady: function () {
+		afterRender: function () {
 			// 向父模块发送消息，将会冒泡到每一层父模块
 			this.fire('navCreated', 123);
 		}
@@ -166,7 +166,7 @@
 
 	// 定义 Header 视图组件
 	var Header = sugar.Component.extend({
-		viewReady: function () {
+		afterRender: function () {
 			// 创建导航
 			this.create('nav', Nav);
 		},
@@ -180,7 +180,7 @@
 
 	// 定义 Page 模块
 	var Page = sugar.Component.extend({
-		viewReady: function () {
+		afterRender: function () {
 			// 创建头部模块
 			this.create('header', Header);
 		},
@@ -228,7 +228,7 @@
 
 	// 定义 Header 子模块
 	var Header = sugar.Component.extend({
-		viewReady: function () {
+		afterRender: function () {
 			// 创建导航
 			this.create('nav', Nav);
 			// 创建 LOGO
@@ -243,7 +243,7 @@
 
 	// 定义 Page 模块
 	var Page = sugar.Component.extend({
-		viewReady: function () {
+		afterRender: function () {
 			// 创建头部模块
 			this.create('header', Header);
 
@@ -275,7 +275,7 @@
 
 	```javascript
 	var PageA = sugar.Component.extend({
-		viewReady: function () {
+		afterRender: function () {
 			this.notify('page_b', 'helloFromA', 'Are you ok?');
 		}
 	});
@@ -363,7 +363,7 @@ Component 类继承于 Module 类，所以 Component 的实例也有基础模块
 
 * 返回值：无
 
-* 特殊说明：init 方法的作用是定义整个视图组件的初始状态、配置参数、MVVM 视图层初始化的，不建议在 init 方法里面含有任何业务逻辑的代码（虽然可以有）。init 方法会根据配置参数进行视图布局的渲染，在渲染完成后会调用 cbRender 参数指定的方法（默认为 viewReady ），业务逻辑比如事件绑定、数据加载等建议在 viewReady 中处理
+* 特殊说明：init 方法的作用是定义整个视图组件的初始状态、配置参数、MVVM 视图层初始化的，不建议在 init 方法里面含有任何业务逻辑的代码（虽然可以有）。init 方法会根据配置参数进行视图布局的渲染，在渲染完成后会调用 cbRender 参数指定的方法（默认为 afterRender ），业务逻辑比如事件绑定、数据加载等建议在 afterRender 中处理
 
 * 用法示例：
 
@@ -376,7 +376,7 @@ Component 类继承于 Module 类，所以 Component 的实例也有基础模块
 				'target'  : document.body, // 模块插入的目标容器
 				'class'   : 'page-main',
 				'tag'     : 'div',
-				'html'    : 'I am page main',
+				'view'    : 'I am page main',
 				'cbRender': 'afterRender'
 			});
 
@@ -402,7 +402,7 @@ Component 类继承于 Module 类，所以 Component 的实例也有基础模块
 	// page2 的 DOM 呈现为：<p class="page2-main">I am page main</p>
 
 	var page3 = sugar.core.create('page3', Page, {
-		'html': 'I am page3'
+		'view': 'I am page3'
 	});
 	// page3 的 DOM 呈现为：<div class="page-main">I am page3</div>
 
@@ -433,16 +433,16 @@ Component 类继承于 Module 类，所以 Component 的实例也有基础模块
 				'target': document.body
 				'class' : 'page-main',
 				'tag'   : 'b',
-				'html'  : 'I am a page'
+				'view'  : 'I am a page'
 			});
 			this.Super('init', arguments);
 		},
-		viewReady: function () {
-			var html = this.getConfig('html');
+		afterRender: function () {
+			var html = this.getConfig('view');
 			// 'I am a page'
 
 			var cfg = this.getConfig();
-			// {'class': 'page-main', 'tag': 'b', 'html': 'I am a page'}
+			// {'class': 'page-main', 'tag': 'b', 'view': 'I am a page'}
 		}
 	});
 	```
@@ -468,16 +468,16 @@ Component 类继承于 Module 类，所以 Component 的实例也有基础模块
 				'target': document.body
 				'class' : 'page-main',
 				'tag'   : 'b',
-				'html'  : 'I am a page'
+				'view'  : 'I am a page'
 			});
 			this.Super('init', arguments);
 		},
-		viewReady: function () {
-			var html = this.getConfig('html'); // 'I am a page'
+		afterRender: function () {
+			var html = this.getConfig('view'); // 'I am a page'
 
-			this.setConfig('html', 'I change my mind');
+			this.setConfig('view', 'I change my mind');
 
-			html = this.getConfig('html'); // 'I change my mind'
+			html = this.getConfig('view'); // 'I change my mind'
 		}
 	});
 	```
@@ -503,11 +503,11 @@ Component 类继承于 Module 类，所以 Component 的实例也有基础模块
 				'target': document.body
 				'class' : 'page',
 				'tag'   : 'p',
-				'html'  : '<div class="header"><div class="nav"></div></div>'
+				'view'  : '<div class="header"><div class="nav"></div></div>'
 			});
 			this.Super('init', arguments);
 		},
-		viewReady: function () {
+		afterRender: function () {
 			var dom = this.el; // <p class="page">……</p>
 			var nav = this.query('.nav'); // <div class="nav"></div>
 		}
@@ -554,7 +554,7 @@ Component 类继承于 Module 类，所以 Component 的实例也有基础模块
 
 	```javascript
 	var Page = sugar.Component.extend({
-		viewReady: function () {
+		afterRender: function () {
 			var param = {'page': 1, 'limit': 10};
 			sugar.ajax.get('/article/list.php', param, this.dataBack);
 

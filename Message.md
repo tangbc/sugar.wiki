@@ -14,7 +14,7 @@ var ComponentOne = sugar.Component.extend({
 	init: function () {
 		// 参数配置
 	},
-	viewReady: function () {
+	afterBuild: function () {
 		// fire 会将消息发到父组件，以及父组件的父组件……
 		this.fire('msgFromOne', 123);
 	}
@@ -23,7 +23,7 @@ var ComponentOne = sugar.Component.extend({
 var ComponentTwo = sugar.Component.extend({
 	init: function (config) {
 		config = this.cover(config, {
-			'html': '<SubComponent></SubComponent>',
+			'view': '<SubComponent></SubComponent>',
 			'childs': {
 				'SubComponent': ComponentOne
 			}
@@ -42,7 +42,7 @@ var ComponentTwo = sugar.Component.extend({
 var ComponentThree = sugar.Component.extend({
 	init: function (config) {
 		config = this.cover(config, {
-			'html': '<SubComponent></SubComponent>',
+			'view': '<SubComponent></SubComponent>',
 			'childs': {
 				'SubComponent': ComponentTwo
 			}
@@ -79,7 +79,7 @@ var ComponentOne = sugar.Component.extend({
 var ComponentTwo = sugar.Component.extend({
 	init: function (config) {
 		config = this.cover(config, {
-			'html': '<SubComponent></SubComponent>',
+			'view': '<SubComponent></SubComponent>',
 			'childs': {
 				'SubComponent': ComponentOne
 			}
@@ -95,13 +95,13 @@ var ComponentTwo = sugar.Component.extend({
 var ComponentThree = sugar.Component.extend({
 	init: function (config) {
 		config = this.cover(config, {
-			'html': '<SubComponent></SubComponent>',
+			'view': '<SubComponent></SubComponent>',
 			'childs': {
 				'SubComponent': ComponentTwo
 			}
 		});
 	},
-	viewReady: function () {
+	afterBuild: function () {
 		// broadcast 会将消息发到所有子组件，以及每个子组件的所有子组件……
 		this.broadcast('msgFromThree', 456);
 	}
@@ -128,7 +128,7 @@ var ComponentA = sugar.Component.extend({
 	init: function (config) {
 		config = this.cover(config, {
 			'target': document.body,
-			'html': '<Sub></Sub>',
+			'view': '<Sub></Sub>',
 			'childs': {
 				'Sub': SubComponent
 			}
@@ -147,7 +147,7 @@ var ComponentB = sugar.Component.extend({
 	init: function (config) {
 		// 参数配置
 	},
-	viewReady: function () {
+	afterBuild: function () {
 		// 与 ComponentA 通信，'componentA' 是组件创建时的名称
 		this.notify('componentA', 'msgToComponentA', 123);
 		// 也可以传入组件实例进行通信：

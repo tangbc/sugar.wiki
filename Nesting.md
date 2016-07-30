@@ -13,7 +13,7 @@ var MyComponent = sugar.Component.extend({
 	init: function () {
 		this.Super('init', arguments);
 	},
-	viewReady: function () {
+	afterRender: function () {
 		// 用 create 方法创建子组件
 		this.create('sub', AnOtherComponent, {
 			'target': this.el // 子组件直接创建到当前组件容器内
@@ -30,7 +30,7 @@ sugar.core.create('mycomponent', MyComponent, {
 });
 ```
 
-组件的命令式嵌套只能在组件渲染完毕（viewReady）之后使用，而且只能手动的去 `create` 子组件，这种方式只适用于嵌套组件数目很少的情况，大多数情况都推荐使用组件的声明式嵌套。
+组件的命令式嵌套只能在组件渲染完毕（afterRender）之后使用，而且只能手动的去 `create` 子组件，这种方式只适用于嵌套组件数目很少的情况，大多数情况都推荐使用组件的声明式嵌套。
 
 
 ### 声明式嵌套
@@ -41,7 +41,7 @@ sugar.core.create('mycomponent', MyComponent, {
 var AnOtherComponent = sugar.Component.extend({
 	init: function (config) {
 		config = this.cover(config, {
-			'html': 'I am sub-component'
+			'view': 'I am sub-component'
 		});
 		this.Super('init', arguments);
 	}
@@ -51,7 +51,7 @@ var MyComponent = sugar.Component.extend({
 	init: function (config) {
 		config = this.cover(config, {
 			'class': 'mycomp',
-			'html': `
+			'view': `
 				<h1>title</h1>
 				<SubComponentOne></SubComponentOne>
 				<SubComponentTwo></SubComponentTwo>
@@ -65,7 +65,7 @@ var MyComponent = sugar.Component.extend({
 		});
 		this.Super('init', arguments);
 	},
-	viewReady: function () {
+	afterRender: function () {
 		var sub = this.getChild('SubComponentOne');
 	}
 });
@@ -91,4 +91,4 @@ sugar.core.create('mycomponent', MyComponent, {
 组件声明式嵌套需要在组件内部布局用自定义标签 `<SubName></SubName>` 来表示，然后在配置参数 `childs` 中定义嵌套组件的信息（组件类和配置参数等）标签的位置就是嵌套组件的位置，标签的名称就是嵌套组件生成实例的名称。
 
 
-声明式嵌套的组件将会在外部组件的渲染过程中同步创建，所以在所有嵌套的组件创建完成之后才会调用 `viewReady` 方法。
+声明式嵌套的组件将会在外部组件的渲染过程中同步创建，所以在所有嵌套的组件创建完成之后才会调用 `afterRender` 方法。

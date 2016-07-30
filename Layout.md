@@ -5,13 +5,13 @@
 
 ### 字符串布局
 
-直接把布局字符串当做配置参数 `html` 的值传入即可：
+直接把布局字符串当做配置参数 `view` 的值传入即可：
 
 ```javascript
 var MyComponent = sugar.Component.extend({
 	init: function (config) {
 		config = this.cover(config, {
-			'html': '<h1>title</h1>'
+			'view': '<h1>title</h1>'
 		});
 		this.Super('init', arguments);
 	}

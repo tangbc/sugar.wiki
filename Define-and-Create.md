@@ -10,11 +10,11 @@ var MyComponent = sugar.Component.extend({
 		config = this.cover(config, {
 			'class' : 'my-comp',
 			'target': document.body,
-			'html'  : '<h1>This is a component</h1>'
+			'view'  : '<h1>This is a component</h1>'
 		});
 		this.Super('init', arguments);
 	},
-	viewReady: function () {
+	afterBuild: function () {
 		// 组件渲染完毕
 	}
 });
@@ -68,13 +68,13 @@ sugar.core.create('empty-component', sugar.Component, {
 	'class'   : '',         // 元素的 class
 	'css'     : null,       // 元素的 css
 	'attr'    : null,       // 元素的 attr
-	'html'    : '',         // 视图布局内容
+	'view'    : '',         // 视图布局内容
 	'template': '',         // 静态模板 uri
 	'tplParam': null,       // 模板拉取请求参数
 	'model'   : null,       // mvvm 数据模型对象
 	'childs'  : null,       // 子组件注册对象
-	'cbRender': 'viewReady' // 视图渲染完成后的回调函数
+	'cbRender': 'afterBuild' // 视图渲染完成后的回调函数
 }
 ```
 
-可以在定义组件时通过改变这些参数的值来定义组件的不同形态，`viewReady` 方法将会在组件视图全部渲染完成后调用。
+可以在定义组件时通过改变这些参数的值来定义组件的不同形态，`afterBuild` 方法将会在组件视图全部渲染完成后调用。
