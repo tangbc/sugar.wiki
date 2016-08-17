@@ -35,7 +35,7 @@ Global
 <script type="text/javascript" src="path/to/mvvm.min.js"></script>
 <script type="text/javascript">
   var Component = Sugar.Component;
-  var vm = new MVVM(element, model);
+  var vm = new MVVM({/*...*/});
 </script>
 ```
 
@@ -49,5 +49,5 @@ Global
 
 jsfiddle:
 
-* [mvvm](https://jsfiddle.net/tangbc/t4b9r4np/2/)
-* [sugar](https://jsfiddle.net/tangbc/may7jzb4/6/)
+* [mvvm](https://jsfiddle.net/tangbc/t4b9r4np/15/)
+* [sugar](https://jsfiddle.net/tangbc/may7jzb4/7/)
