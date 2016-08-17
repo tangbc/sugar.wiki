@@ -51,9 +51,8 @@ vm.get('title');
 vm.get();
 
 // 返回 初始标题
-vm.getCopy('title');
 // 返回 整个数据模型的副本，不保持引用关系，会将私有属性和对象存取描述过滤掉
-vm.getItem();
+vm.getCopy('title');
 
  // 设置单个 vm
 vm.set('title', '新标题');
