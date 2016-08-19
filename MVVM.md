@@ -29,13 +29,24 @@
 /*
  * element 接受一个 DOM 元素，作为编译的目标元素 <必选>
  * model 接受一个对象作为数据模型，字段不能包含*字符（会被解析成乘号） <必选>
+ * computed 接受一个对象作为计算属性的声明，属性对应的必须是一个有返回值的取值函数 <必选>
  * context 接受一个 v-on 事件和 watch 回调函数 this 指向的执行上下文 <可选>
  */
 var vm = new MVVM({
 	'view': element,
-	'modle': {
-		'title': '初始标题',
+	'model': {
+		'title': 'xxdk',
   		'items': []
+	},
+	'computed': {
+		'titleOne': function () {
+			// this 指向 model
+			return this.title + 'one';
+		},
+		'titleTwo': function () {
+			// 也可以使用计算属性作为计算值
+			return this.titleOne + '_two';
+		}
 	},
 	'context': this
 });
@@ -45,14 +56,13 @@ var vm = new MVVM({
  */
 vm.$data 为数据模型对象
 
-// 返回 初始标题
+// 返回 xxdk
 vm.get('title');
-// 返回 整个数据模型（即 vm.$）保持引用关系
+// 返回 整个数据模型（即 vm.$data）保持引用关系
 vm.get();
 
-// 返回 初始标题
 // 返回 整个数据模型的副本，不保持引用关系，会将私有属性和对象存取描述过滤掉
-vm.getCopy('title');
+vm.getCopy();
 
  // 设置单个 vm
 vm.set('title', '新标题');
