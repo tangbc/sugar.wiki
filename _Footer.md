@@ -2,4 +2,4 @@
 <span>&nbsp;&nbsp;|&nbsp;&nbsp;</span>
 <a href="http://tangbc.github.io/sugar/dist/mvvm.min.js" download="mvvm.min.js">Download mvvm.js</a>
 <span>&nbsp;&nbsp;|&nbsp;&nbsp;</span>
-<a href="https://github.com/tangbc/sugar">View on Github</a>
+<a href="https://github.com/tangbc/sugar">View source code</a>
