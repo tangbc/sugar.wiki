@@ -68,12 +68,13 @@ var MyComponent = sugar.Component.extend({
 
 ## 使用 MVVM 模式
 
-MVVM 在 `sugar` 中是一个独立的功能库，实现数据绑定 + 视图刷新的功能。在组件内部使用 MVVM 只要指定数据模型字段参数 `model` 即可：
+MVVM 在 `sugar` 中是一个独立的功能库，实现数据绑定 + 视图刷新的功能，并支持计算属性。在组件内部使用 MVVM 只要指定数据模型字段参数 `model` 即可，计算属性声明字段 `computed`：
 
 ```html
 <body>
 	<div id="app">
 		<h1>{{ title }}</h1>
+		<h2>{{ bookTitle }}</h2>
 		<ul>
 			<li v-for="item in items">
 				{{ item.text }}
@@ -94,6 +95,14 @@ var MyComponent = sugar.Component.extend({
 					{'text': 'bbb'},
 					{'text': 'ccc'}
 				]
+			},
+			'computed': {
+				'bookTitle': function () {
+					// 计算属性必须为一个取值函数
+					// 并且必须有计算属性的返回值
+					// 取值函数的执行上下文(this)就是 model
+					return "《" + this.title "》";
+				}
 			}
 		});
 		this.Super('init', arguments);
