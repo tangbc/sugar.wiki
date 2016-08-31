@@ -382,6 +382,7 @@
 
 	```html
 	<div v-cloak>
-		{{ this will not be compiled }}
+		{{ title }}
+		div will not show before compile!
 	</div>
 	```
