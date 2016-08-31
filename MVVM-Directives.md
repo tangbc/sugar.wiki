@@ -393,7 +393,7 @@
 
 	自定义指令，该指令支持在配置中指定刷新函数来实现指定的功能，刷新函数会在指令初始化时调用一次，如果指令的依赖发生变化，该刷新函数会再次被调用。
 
-* 示例（利用自定义指令实现一个字符 repeat 的文本指令）
+* 示例（利用自定义指令实现一个字符自动重复 3 次的指令）
 	```html
 	<div id="demo">
 		<span v-custom:repeatText="text"></span>
@@ -406,8 +406,9 @@
 			'text': 'abc'
 		},
 		'customs': {
-			// 刷新函数 refreshFunc 的作用域为该指令的解析实例
-			// initOrNewVal 为解析初始值或依赖变更后的新值
+			// 刷新函数的作用域为指令的解析实例
+			// this.el 为指令所在的元素节点
+			// 参数 initOrNewVal 为解析初始值或依赖变更后的新值
 			'repeatText': function refreshFunc (initOrNewVal, oldVal) {
 				// es6 String.repeat(times)
 				// https://github.com/DrkSephy/es6-cheatsheet#repeat-
