@@ -14,7 +14,7 @@ var ComponentOne = sugar.Component.extend({
 	init: function () {
 		// 参数配置
 	},
-	afterBuild: function () {
+	afterRender: function () {
 		// fire 会将消息发到父组件，以及父组件的父组件……
 		this.fire('msgFromOne', 123);
 	}
@@ -101,7 +101,7 @@ var ComponentThree = sugar.Component.extend({
 			}
 		});
 	},
-	afterBuild: function () {
+	afterRender: function () {
 		// broadcast 会将消息发到所有子组件，以及每个子组件的所有子组件……
 		this.broadcast('msgFromThree', 456);
 	}
@@ -147,7 +147,7 @@ var ComponentB = sugar.Component.extend({
 	init: function (config) {
 		// 参数配置
 	},
-	afterBuild: function () {
+	afterRender: function () {
 		// 与 ComponentA 通信，'componentA' 是组件创建时的名称
 		this.notify('componentA', 'msgToComponentA', 123);
 		// 也可以传入组件实例进行通信：

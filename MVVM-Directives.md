@@ -366,3 +366,22 @@
 	```html
 	<div v-pre>{{ this will not be compiled }}</div>
 	```
+
+
+### v-cloak
+* 说明
+
+	提供一个标记编译状态的指令，通常与 CSS 一起使用可以隐藏文本的 mustache 标记，该指令不做任何事，直到编译到这个元素才移除该指令
+
+* 示例
+	```css
+	[v-cloak] {
+		display: none;
+	}
+	```
+
+	```html
+	<div v-cloak>
+		{{ this will not be compiled }}
+	</div>
+	```
