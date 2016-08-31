@@ -20,6 +20,7 @@
 * [v-on](/tangbc/sugar/wiki/MVVM-Directives#v-on)
 * [v-for](/tangbc/sugar/wiki/MVVM-Directives#v-for)
 * [v-pre](/tangbc/sugar/wiki/MVVM-Directives#v-pre)
+* [v-cloak](/tangbc/sugar/wiki/MVVM-Directives#v-cloak)
 
 指令名称采用 `v-` 的缩写主要是因为 `v` 是 `view` 的首字母，代表着视图指令，还有就是，我也是个 Vue 粉 :-) ，虽然指令名称、功能和使用方法都和 Vue 很相似，但是实现的细节是有很多不同的（当然 Vue 的实现更高效）
 
