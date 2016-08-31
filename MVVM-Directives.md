@@ -371,7 +371,7 @@
 ### v-cloak
 * 说明
 
-	提供一个标记编译状态的指令，通常与 CSS 一起使用可以隐藏文本的 mustache 标记，该指令不做任何事，直到编译到这个元素才移除该指令
+	提供一个标记编译状态的指令，通常与 CSS 一起使用可以隐藏文本的 mustache 标记，该指令不做任何事，直到编译到这个元素才移除该指令。
 
 * 示例
 	```css
@@ -384,5 +384,41 @@
 	<div v-cloak>
 		{{ title }}
 		div will not show before compile!
+	</div>
+	```
+
+
+### v-custom
+* 说明
+
+	自定义指令，该指令支持在配置中指定刷新函数来实现指定的功能，刷新函数会在指令初始化时调用一次，如果指令的依赖发生变化，该刷新函数会再次被调用。
+
+* 示例（利用自定义指令实现一个字符 repeat 的文本指令）
+	```html
+	<div id="demo">
+		<span v-custom:repeatText="text"></span>
+	</div>
+	```
+	```javascript
+	var mvvm = new MVVM({
+		'view': document.querySelector('#demo'),
+		'model': {
+			'text': 'abc'
+		},
+		'customs': {
+			// 刷新函数 refreshFunc 的作用域为该指令的解析实例
+			// initOrNewVal 为解析初始值或依赖变更后的新值
+			'repeatText': function refreshFunc (initOrNewVal, oldVal) {
+				// es6 String.repeat(times)
+				// https://github.com/DrkSephy/es6-cheatsheet#repeat-
+				this.el.textContent = initOrNewVal.repeat(3);
+			}
+		}
+	});
+	```
+	最终解析结果为：
+	```html
+	<div id="demo">
+		<span>abcabcabc</span>
 	</div>
 	```
