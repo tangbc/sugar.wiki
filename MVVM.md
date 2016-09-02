@@ -79,7 +79,7 @@ vm.reset('title');
 // 重置整个数据模型为初始状态
 vm.reset();
 
-// 实现对数据模型的观察 callback 参数返回 [newValue, oldValue, args, fromDeep]
+// 实现对数据模型的观察 callback 参数返回 [newValue, oldValue, fromDeep, args]
 // deep 为 true 时则会观察对象或数组深层的变化，比如 v-for 数组的所有子项的变化
 vm.watch('title', callback, deep);
 ```
