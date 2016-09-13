@@ -27,7 +27,9 @@ var MyComponent = sugar.Component.extend({
 	init: function (config) {
 		config = this.cover(config, {
 			'template': 'path/to/component.html',
-			'tplParam': Date.now
+			'tplParam': {
+				'ts': Date.now()
+			}
 		});
 		this.Super('init', arguments);
 	}
@@ -68,7 +70,14 @@ var MyComponent = sugar.Component.extend({
 
 ## 使用 MVVM 模式
 
-MVVM 在 `sugar` 中是一个独立的功能库，实现数据绑定 + 视图刷新的功能，并支持计算属性。在组件内部使用 MVVM 只要指定数据模型字段参数 `model` 即可，计算属性声明字段 `computed`：
+MVVM 在 `sugar` 中是一个独立的功能库，实现数据绑定 + 视图刷新的功能，并支持计算属性。在组件内部使用 MVVM 只要指定数据模型字段参数 `model` 即可，此外还支持以下声明字段：
+
+* 计算属性对象 `computed`
+* 事件函数对象 `methods`
+* 批量 watch 对象 `watches`
+* 自定义指令刷新函数对象 `customs`
+
+此外，`watches` 和 `methods` 中所有函数的上下文都会指向组件本身，具体的使用可参见 [MVVM 实例方法](/tangbc/sugar/wiki/MVVM)
 
 ```html
 <body>
@@ -103,7 +112,10 @@ var MyComponent = sugar.Component.extend({
 					// 取值函数的执行上下文(this)就是 model
 					return "《" + this.title "》";
 				}
-			}
+			},
+			'methods': {},
+			'watches': {},
+			'customs': {}
 		});
 		this.Super('init', arguments);
 	}
@@ -116,6 +128,7 @@ MVVM 编译后的结果：
 <body>
 	<div id="app">
 		<h1>xxdk</h1>
+		<h1>《xxdk》</h1>
 		<ul>
 			<li>aaa</li>
 			<li>bbb</li>

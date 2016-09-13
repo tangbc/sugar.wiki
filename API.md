@@ -526,12 +526,22 @@ Component 类继承于 Module 类，所以 Component 的实例也有基础模块
 * 返回值：NodeList
 
 
-#### `bind(elm, event, callback, capture)` 为元素添加绑定事件
+#### `show()` 显示整个组件
+
+组件 display 设为 初始显示状态或者空
+
+
+#### `hide()` 隐藏整个组件
+
+组件 display 设为 none
+
+
+#### `on(elm, event, callback, capture)` 为元素添加绑定事件
 
 （参见 addEventListener 方法）
 
 
-#### `unbind(elm, event, callback, capture)` 从元素上移除事件绑定
+#### `off(elm, event, callback, capture)` 从元素上移除事件绑定
 
 （参见 removeEventListener 方法）
 

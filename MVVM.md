@@ -29,10 +29,13 @@
 ## 独立使用 MVVM
 ```javascript
 /*
- * element 接受一个 DOM 元素，作为编译的目标元素 <必选>
+ * view 接受一个 DOM 元素，作为编译的目标元素 <必选>
  * model 接受一个对象作为数据模型，字段不能包含*字符（会被解析成乘号） <必选>
  * computed 接受一个对象作为计算属性的声明，属性对应的必须是一个有返回值的取值函数 <可选>
- * context 接受一个 v-on 事件和 watch 回调函数 this 指向的执行上下文 <可选>
+ * methods 接受一个对象作为 v-on 事件函数的声明 <可选>
+ * watches 接受一个对象作为批量 watch 的 callback 函数声明 <可选>
+ * customs 接受一个对象作为自定义指令刷新函数的声明 <可选>
+ * context 接受一个 v-on 事件和 watches 回调函数 this 指向的执行上下文，如不指定则为 model <可选>
  */
 var vm = new MVVM({
 	'view': element,
@@ -48,6 +51,29 @@ var vm = new MVVM({
 		'titleTwo': function () {
 			// 也可以使用计算属性作为计算值
 			return this.titleOne + '_two';
+		}
+	},
+	'methods': {
+		'vmClick': function () {
+			// this 为 context 字段指定的上下文，如没有则为 model
+		}
+	},
+	'watches': {
+		// 简单 watch 直接传一个 callback 函数即可
+		'title': function () {
+			// this 为 context 字段指定的上下文，如没有则为 model
+		},
+		// deep watch 传一个对象指定 handler 和 deep 参数
+		'items': {
+			'handler': function (newVal, oldVal, fromDeep) {
+				// this 为 context 字段指定的上下文，如没有则为 model
+			},
+			'deep': true
+		}
+	},
+	'customs': {
+		'self-dir': function (initValOrNewValue, oldVal) {
+			// this 指向指令对象, this.el 指向该自定义指令所在的元素节点
 		}
 	},
 	'context': this
@@ -79,9 +105,9 @@ vm.reset('title');
 // 重置整个数据模型为初始状态
 vm.reset();
 
-// 实现对数据模型的观察 callback 参数返回 [newValue, oldValue, fromDeep, args]
-// deep 为 true 时则会观察对象或数组深层的变化，比如 v-for 数组的所有子项的变化
-vm.watch('title', callback, deep);
+// 实现对数据模型表达式的观察 callback 参数返回 [newValue, oldValue, fromDeep, args]
+// deep 为 true 时则会观察对象或数组深层的变化，比如 v-for 数组的所有子项的变化，
+vm.watch(expression, callback, deep);
 ```
 
 指令的细节参看 [MVVM 指令系统](/tangbc/sugar/wiki/MVVM-Directives)

@@ -62,19 +62,34 @@ sugar.core.create('empty-component', sugar.Component, {
 ```javascript
 {
 
-	'target'  : null,       // 组件目标容器
-	'replace' : false,      // 组件是否替换目标容器
-	'tag'     : 'div',      // dom 元素的标签
-	'class'   : '',         // 元素的 class
-	'css'     : null,       // 元素的 css
-	'attr'    : null,       // 元素的 attr
-	'view'    : '',         // 视图布局内容
-	'template': '',         // 静态模板 uri
-	'tplParam': null,       // 模板拉取请求参数
-	'model'   : null,       // mvvm 数据模型对象
-	'childs'  : null,       // 子组件注册对象
-	'cbRender': 'afterRender' // 视图渲染完成后的回调函数
+	/********* 组件位置定义 *********/
+	'target' : null,  // 组件目标容器 <DOM|CssStringSelector>
+	'replace': false, // 组件是否替换目标容器 <Boolean>
+
+	/********* 组件属性定义 *********/
+	'tag'  : 'div', // dom 元素的标签
+	'css'  : null,  // 元素的 css <Object>
+	'attr' : null,  // 元素的 attr <Object>
+	'class': '',    // 元素的 class <String>
+
+	/********* 组件布局定义 *********/
+	'view'    : '',   // 视图布局内容 <HTMLString>
+	'template': '',   // 静态模板 uri <UrlString>
+	'tplParam': null, // 模板拉取请求参数 <Object>
+
+	/********* 组件 MVVM 定义 *********/
+	'model'   : null, // mvvm 数据模型对象 <Object>
+	'methods' : null, // 事件声明函数对象  <Object>
+	'watches' : null, // 批量 watch 数据对象  <Object>
+	'computed': null, // mvvm 计算属性对象 <Object>
+	'customs' : null, // 自定义指令刷新函数对象 <Object>
+
+	/********* 声明式嵌套子组件定义 *********/
+	'childs': null, // <Object>
+
+	// 视图渲染完成后的回调函数
+	'cbRender': 'afterRender'
 }
 ```
 
-可以在定义组件时通过改变这些参数的值来定义组件的不同形态，`afterRender` 方法将会在组件视图全部渲染完成后调用。
+可以在定义组件时通过改变这些预定义参数的值来定义组件的不同形态，也可以新增自定义参数。`afterRender` 方法将会在组件视图全部渲染完成后调用。

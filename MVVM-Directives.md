@@ -67,7 +67,7 @@
 ### v-model
 * 说明：
 
-	在表单控件上实现双向绑定，只能够在`input(text, radio, checkbox)` `select` 和 `textarea` 元素上使用
+	在表单控件上实现双向绑定，只能够在`input[type=text, password, radio, checkbox]` `select` 和 `textarea` 元素上使用
 
 * 示例：见下面示例
 
@@ -78,6 +78,15 @@
 	<h1 v-text="title"></h1>
 	<input type="text" v-model="title">
 	<textarea v-model="title"></textarea>
+	```
+
+	text 和 textarea 都会通过监听元素 `input` 和 `change` 事件来实现数据同步。如果不需要在 `input` 中同步数据，而是在 `change` 中同步数据的情况可以增加一个 `lazy` 参数实现；如果需要 `input` 事件有延迟更新，可以通过 `debounce` 参数设置一个延迟时间：
+
+	```html
+	<!-- 只有在 change 失去焦点时才会更新 model -->
+	<input type="text" v-model="title" lazy>
+	<!-- 在每个输入后的 500ms 才会更新 model -->
+	<input type="text" v-model="desciption" debounce="500">
 	```
 
 ### v-model for radio
@@ -288,11 +297,13 @@
 ### v-for
 * 说明：
 
-	构建基于源数据重复的动态列表，语法为: `alias in iterator` 支持 `push, pop, shift, unshift, splice, sort, reverse` 数组操作，支持下标操作，支持内嵌指令，嵌套 v-for ，在循环体中 `$index` 用在其他指令将会替换为当前选项的下标（Number）
+	构建基于源数据重复的动态列表，语法为: `alias in/of iterator` 支持 `push, pop, shift, unshift, splice, sort, reverse` 数组操作，支持下标操作，支持内嵌指令，嵌套 v-for ，在循环体中 `$index` 用在其他指令将会替换为当前选项的下标（Number）
 
 	列表数组操作中 `push, pop, shift, unshift, splice` 会进行差异比对尽量少的 dom 操作来更新列表视图（部分更新），而 `sort, reverse` 以及替换整个数组时将会重新编译整个 vfor 循环列表（暂时没做片段缓存）
 
-	另外，观察数组添加了两个很有用的方法: `$set(index, value)` 和 `$remove(item)` 方便数组的设值和删除
+	另外，观察数组添加了两个变异方法: `$set(index, value)`（对应的 dom 片段会销毁并重新构建）和 `$remove(item)` 方便数组的设值和删除
+
+	需要注意的是，应用了 `v-for` 指令的节点如果含有其他指令，则优先编译 `v-for` 指令
 
 * 示例：
 
@@ -359,7 +370,7 @@
 ### v-pre
 * 说明
 
-	跳过编译这个元素和它的所有子元素，跳过大量没有指令的节点会加快编译的速度。
+	跳过编译这个元素和它的所有子元素，跳过大量没有指令的节点可以提高编译的速度。
 
 * 示例
 
@@ -371,7 +382,7 @@
 ### v-cloak
 * 说明
 
-	提供一个标记编译状态的指令，通常与 CSS 一起使用可以隐藏文本的 mustache 标记，该指令不做任何事，直到编译到这个元素才移除该指令。
+	提供一个标记编译状态的指令，与 CSS 一起使用可以在编译到达之前隐藏文本的 mustache 标记，该指令不做任何事，直到编译到这个元素才移除该指令。
 
 * 示例
 	```css
@@ -391,7 +402,7 @@
 ### v-custom
 * 说明
 
-	自定义指令，该指令支持在配置中指定刷新函数来实现指定的功能，刷新函数会在指令初始化时调用一次，如果指令的依赖发生变化，该刷新函数会再次被调用。
+	自定义指令，该指令支持在配置中指定刷新函数来实现特定的功能，刷新函数会在指令初始化时调用一次，如果指令的依赖发生变化，该刷新函数会再次被调用。
 
 * 示例（利用自定义指令实现字符串自动重复 3 次的功能）
 	```html
@@ -410,8 +421,7 @@
 			// this.el 为指令所在的元素节点
 			// 参数 initOrNewVal 为解析初始值或依赖变更后的新值
 			'repeatText': function refreshFunc (initOrNewVal, oldVal) {
-				// es6 String.repeat(times)
-				// https://github.com/DrkSephy/es6-cheatsheet#repeat-
+				// es6 String.repeat(times) https://github.com/DrkSephy/es6-cheatsheet#repeat-
 				this.el.textContent = initOrNewVal.repeat(3);
 			}
 		}
