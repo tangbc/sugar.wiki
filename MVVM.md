@@ -3,25 +3,25 @@
 
 ### 支持的指令列表：
 
-* [v-el](/tangbc/sugar/wiki/MVVM-Directives#v-el)
-* [v-text](/tangbc/sugar/wiki/MVVM-Directives#v-text)
-* [v-html](/tangbc/sugar/wiki/MVVM-Directives#v-html)
-* [v-show](/tangbc/sugar/wiki/MVVM-Directives#v-show)
-* [v-if](/tangbc/sugar/wiki/MVVM-Directives#v-if)
-* [v-else](/tangbc/sugar/wiki/MVVM-Directives#v-else)
-* [v-model](/tangbc/sugar/wiki/MVVM-Directives#v-model)
+* [v-el](/tangbc/sugar/wiki/MVVM-Directives#v-el) _DOM 元素注册索引_
+* [v-text](/tangbc/sugar/wiki/MVVM-Directives#v-text) _文本填充_
+* [v-html](/tangbc/sugar/wiki/MVVM-Directives#v-html) _布局填充_
+* [v-show](/tangbc/sugar/wiki/MVVM-Directives#v-show) _控制元素显示/隐藏_
+* [v-if](/tangbc/sugar/wiki/MVVM-Directives#v-if) _控制元素内容渲染_
+* [v-else](/tangbc/sugar/wiki/MVVM-Directives#v-else) _v-show, v-if 的 else 板块_
+* [v-model](/tangbc/sugar/wiki/MVVM-Directives#v-model) _双向数据绑定_
 	* [text & textarea](/tangbc/sugar/wiki/MVVM-Directives#v-model-for-text--textarea)
 	* [radio](/tangbc/sugar/wiki/MVVM-Directives#v-model-for-radio)
 	* [checkbox](/tangbc/sugar/wiki/MVVM-Directives#v-model-for-checkbox)
 	* [select](/tangbc/sugar/wiki/MVVM-Directives#v-model-for-select)
-* [v-bind](/tangbc/sugar/wiki/MVVM-Directives#v-bind)
+* [v-bind](/tangbc/sugar/wiki/MVVM-Directives#v-bind) _属性绑定_
 	* [class](/tangbc/sugar/wiki/MVVM-Directives#v-bindclass)
 	* [style](/tangbc/sugar/wiki/MVVM-Directives#v-bindstyle)
-* [v-on](/tangbc/sugar/wiki/MVVM-Directives#v-on)
-* [v-for](/tangbc/sugar/wiki/MVVM-Directives#v-for)
-* [v-pre](/tangbc/sugar/wiki/MVVM-Directives#v-pre)
-* [v-cloak](/tangbc/sugar/wiki/MVVM-Directives#v-cloak)
-* [v-custom](/tangbc/sugar/wiki/MVVM-Directives#v-custom)
+* [v-on](/tangbc/sugar/wiki/MVVM-Directives#v-on) _事件绑定_
+* [v-for](/tangbc/sugar/wiki/MVVM-Directives#v-for) _循环列表_
+* [v-pre](/tangbc/sugar/wiki/MVVM-Directives#v-pre) _跳过编译_
+* [v-cloak](/tangbc/sugar/wiki/MVVM-Directives#v-cloak) _编译到达状态_
+* [v-custom](/tangbc/sugar/wiki/MVVM-Directives#v-custom) _自定义指令_
 
 指令名称采用 `v-` 的缩写主要是因为 `v` 是 `view` 的首字母，代表着视图指令，还有就是，我也是个 Vue 粉 :-) ，虽然指令名称、功能和使用方法都和 Vue 很相似，但是实现的细节是有很多不同的（当然 Vue 的实现更高效）
 
