@@ -294,10 +294,19 @@
 	<input type="text" v-on:keyup.13="pressEnter"/>
 	```
 
+	在 `v-for` 中支持将绑定事件指定为一个删除事件 `$remove` 标识来删除列表选项（注：`$remove` 标识只能用于 `v-for` 循环作用域中）
+	```html
+	<ul>
+		<li v-for="item of items">
+			<span v-on:click="$remove"></span>
+		</li>
+	</ul>
+	```
+
 ### v-for
 * 说明：
 
-	构建基于源数据重复的动态列表，语法为: `alias in/of iterator` 支持 `push, pop, shift, unshift, splice, sort, reverse` 数组操作，支持下标操作，支持内嵌指令，嵌套 v-for ，在循环体中 `$index` 用在其他指令将会替换为当前选项的下标（Number）
+	构建基于源数据重复的动态列表，语法为: `alias in/of iterator` 支持 `push, pop, shift, unshift, splice, sort, reverse` 数组操作，支持下标操作，支持内嵌指令，嵌套 v-for ，在循环作用域内 `$index` 用在其他指令将会替换为当前选项的下标（Number）
 
 	列表数组操作中 `push, pop, shift, unshift, splice` 会进行差异比对尽量少的 dom 操作来更新列表视图（部分更新），而 `sort, reverse` 以及替换整个数组时将会重新编译整个 vfor 循环列表（暂时没做片段缓存）
 
