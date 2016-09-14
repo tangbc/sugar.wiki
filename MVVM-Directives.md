@@ -411,12 +411,12 @@
 ### v-custom
 * 说明
 
-	自定义指令，该指令支持在配置中指定刷新函数来实现特定的功能，刷新函数会在指令初始化时调用一次，如果指令的依赖发生变化，该刷新函数会再次被调用。
+	自定义指令，该指令支持在配置中指定刷新函数来实现特定的功能，刷新函数会在指令初始化时调用一次，如果指令的依赖发生变化，该刷新函数会再次被调用。（定义指令名称时需要格外注意的是：元素属性会自动将大写字母转成小写字母）
 
 * 示例（利用自定义指令实现字符串自动重复 3 次的功能）
 	```html
 	<div id="demo">
-		<span v-custom:repeatText="text"></span>
+		<span v-custom:repeat_text="text"></span>
 	</div>
 	```
 	```javascript
@@ -429,7 +429,7 @@
 			// 刷新函数的作用域为指令的解析实例
 			// this.el 为指令所在的元素节点
 			// 参数 initOrNewVal 为解析初始值或依赖变更后的新值
-			'repeatText': function refreshFunc (initOrNewVal, oldVal) {
+			'repeat_text': function refreshFunc (initOrNewVal, oldVal) {
 				// es6 String.repeat(times) https://github.com/DrkSephy/es6-cheatsheet#repeat-
 				this.el.textContent = initOrNewVal.repeat(3);
 			}
