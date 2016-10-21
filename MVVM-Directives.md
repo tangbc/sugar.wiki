@@ -12,7 +12,7 @@
   <div v-el="elm"></div>
   ```
   ```javascript
-  var els = vm.$data.$els;
+  var els = vm.$els;
   els.elm.textContent = 'hello mvvm ~';
   ```
 
