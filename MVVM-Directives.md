@@ -294,7 +294,7 @@
 	*  `.keyCode` 键盘事件指定按键
 	*  `.once` 绑定的事件只触发一次
 
-	可以在事件名后指定事件回调的参数(默认为原生事件对象 e )，比如 `$event` 替换为 e
+	可以在事件名后指定事件回调的参数(默认为原生事件对象 e )，比如 `$event` 替换为 e 。需要注意的是：事件函数和参数都会进行数据绑定，即如果更改数据中的事件函数或含有动态数据的参数，都会触发事件或参数的变更，如果不希望更改，参考 [v-once](/tangbc/sugar/wiki/MVVM-Directives#v-once) 指令进行禁用数据绑定。
 
 * 示例：
 
@@ -330,6 +330,30 @@
 		</li>
 	</ul>
 	```
+
+	默认监测事件和参数的变化：
+
+	```javascript
+	{
+		title: 123,
+		evClick: function clickFirst (t) {
+			console.log(t);
+		}
+	}
+	```
+	```html
+	<h1 v-on:click="evClick(title)"></h1>
+	```
+
+	点击 h1 后打印 `123`，更改数据 `data.title = 456` 后再点击 h1 则打印 `456`。如果需要，绑定的事件都是刻意改变的：
+
+	```javascript
+	data.evClick = function () {
+		console.log(111);
+	}
+	```
+
+	这种情况下将解除原有的事件的绑定，再绑定函数新值，所以点击 h1 只能打印 `111` 了，这种情况下需要添加函数和参数的数据绑定，增加了内存占用。
 
 
 ### v-for
