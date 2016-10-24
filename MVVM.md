@@ -22,6 +22,7 @@
 * [v-pre](/tangbc/sugar/wiki/MVVM-Directives#v-pre) _跳过编译_
 * [v-cloak](/tangbc/sugar/wiki/MVVM-Directives#v-cloak) _编译到达状态_
 * [v-custom](/tangbc/sugar/wiki/MVVM-Directives#v-custom) _自定义指令_
+* [v-once](/tangbc/sugar/wiki/MVVM-Directives#v-once) _禁用数据绑定指令_
 
 指令名称采用 `v-` 的缩写主要是因为 `v` 是 `view` 的首字母，代表着视图指令，还有就是，我也是个 Vue 粉 :-) ，虽然指令名称、功能和使用方法都和 Vue 很相似，但是实现的细节有很大不同。
 

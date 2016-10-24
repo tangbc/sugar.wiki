@@ -95,6 +95,12 @@
 	<input type="text" v-model="desciption" debounce="500">
 	```
 
+	此外，还可以加上 `trim` 属性来移除输入字符的前后空格：
+
+	```html
+	<input type="text" v-model="title" trim>
+	```
+
 ### v-model [radio]
 * 示例：
 
@@ -464,4 +470,21 @@
 	<div id="demo">
 		<span>abcabcabc</span>
 	</div>
+	```
+
+
+### v-once
+* 说明
+
+	元素的指令以及该元素所有子元素的指令都只渲染一次（指令初始值），并且不会进行任何的数据绑定。如果确定元素的所有子节点的视图不会或不需要根据数据的改变而改变，用 `v-once` 可以减少部分数据绑定带来的内存占用，另外在 MVVM 中 `v-on` 绑定的事件名和参数默认都会进行数据绑定，可在实际的大部分情况下我们不需要改变元素绑定的事件和参数，所以应该加上 `v-once` 来减少这部分的消耗。
+
+
+* 示例
+	```html
+	<div v-once>
+		<span>This will never change! {{ title }}</span>
+		<input type="text" v-model="text">
+	</div>
+
+	<h1 v-once v-on:click="clickTitle(text)">{{ text }}</h1>
 	```
