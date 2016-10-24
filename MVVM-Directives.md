@@ -348,7 +348,7 @@
 	点击 h1 后打印 `123`，更改数据 `data.title = 456` 后再点击 h1 则打印 `456`。如果需要，绑定的事件都是可以改变的：
 
 	```javascript
-	data.evClick = function () {
+	data.evClick = function clickTwice () {
 		console.log(111);
 	}
 	```
