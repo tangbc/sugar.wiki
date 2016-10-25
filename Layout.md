@@ -114,7 +114,7 @@ var MyComponent = sugar.Component.extend({
 			methods: {},
 			watches: {},
 			customs: {},
-			lazy: true
+			lazy: false
 		});
 	}
 });
