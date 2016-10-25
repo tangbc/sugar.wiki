@@ -8,9 +8,9 @@ var sugar = require('dist/sugar.min');
 var MyComponent = sugar.Component.extend({
 	init: function (config) {
 		this.Super('init', config, {
-			'class' : 'my-comp',
-			'target': document.body,
-			'view'  : '<h1>This is a component</h1>'
+			class : 'my-comp',
+			target: document.body,
+			view  : '<h1>This is a component</h1>'
 		});
 	},
 	afterRender: function () {
@@ -41,7 +41,7 @@ var component = sugar.core.create('my-component', MyComponent);
 
 ```javascript
 sugar.core.create('empty-component', sugar.Component, {
-	'target': document.body
+	target: document.body
 });
 ```
 ```html
