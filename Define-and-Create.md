@@ -82,7 +82,7 @@ sugar.core.create('empty-component', sugar.Component, {
 	watches : null,  // 批量 watch 数据对象  <Object>
 	computed: null,  // mvvm 计算属性对象 <Object>
 	customs : null,  // 自定义指令刷新函数对象 <Object>
-	laze    : false, // 是否手动挂载编译
+	lazy    : false, // 是否手动挂载编译
 
 	/********* 声明式嵌套子组件定义 *********/
 	childs: null, // <Object>
