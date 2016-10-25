@@ -5,10 +5,9 @@
 ```javascript
 var MyComponent = sugar.Component.extend({
 	init: function (config) {
-		config = this.cover(config, {
+		this.Super('init', config, {
 			// 在这里配置组件的参数
 		});
-		this.Super('init', arguments);
 	}
 });
 ```
@@ -24,7 +23,7 @@ var MyComponent = sugar.Component.extend({
 ```javascript
 var MyComponent2 = MyComponent.extend({
 	init: function (config) {
-		this.Super('init', arguments);
+		this.Super('init', config);
 	}
 	// 在这里可以选择性的新增属性或方法去完成 MyComponent 以外功能需求
 	// 同时 MyComponent 最初定义的方法和功能仍然存在，除非在这里被重写
@@ -34,13 +33,13 @@ var MyComponent2 = MyComponent.extend({
 // 可以无限继承下去
 var MyComponent3 = MyComponent2.extend({
 	init: function (config) {
-		this.Super('init', arguments);
+		this.Super('init', config);
 	}
 });
 
 var MyComponent4 = MyComponent3.extend({
 	init: function (config) {
-		this.Super('init', arguments);
+		this.Super('init', config);
 	}
 });
 
@@ -51,7 +50,7 @@ var MyComponent4 = MyComponent3.extend({
 ### 2. Super
 
 
-在组件内部 `this.Super` 的作用是调用指定父类的方法。以上在组件的 `init` 方法内调 `this.Super('init', arguments)` 的作用就是调用父类的 `init` 方法并传入自定义的配置，从而实现组件的渲染和构建，如果是多层继承关系也会进行逐层父类的调用，最终都会调用到 `sugar.Component` 的 `init` 方法。
+在组件内部 `this.Super` 的作用是调用指定父类的方法。以上在组件的 `init` 方法内调 `this.Super('init', config)` 的作用就是调用父类的 `init` 方法并传入组件配置，从而实现组件的渲染和构建，如果是多层继承关系也会进行逐层父类的调用，最终都会调用到 `sugar.Component` 的 `init` 方法。
 
 
 组件视图的渲染细节已经全部在 `sugar.Component` 的 `init` 方法中去实现和完成，这就是为什么在定义组件的时候只需要简单的配置参数、定义初始状态和数据就可以实现一个完整的组件，而完全不必去关心组件构建细节的原因。

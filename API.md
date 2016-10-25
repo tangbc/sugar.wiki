@@ -371,20 +371,18 @@ Component 类继承于 Module 类，所以 Component 的实例也有基础模块
 	// 这里的 Page 只是定义一个 Page 类（生成函数），这个 Page 类是继承于 Component 类的
 	var Page = sugar.Component.extend({
 		init: function (config) {
-			// this.cover(子, 父)：子模块覆盖父模块参数
-			config = this.cover(config, {
-				'target'  : document.body, // 模块插入的目标容器
-				'class'   : 'page-main',
-				'tag'     : 'div',
-				'view'    : 'I am page main',
-				'cbRender': 'afterRender'
+			// Super 方法为调用父类方法，
+			// 这里就是调用 sugar.Component.init
+			this.Super('init', config, {
+				target  : document.body, // 模块插入的目标容器
+				class   : 'page-main',
+				tag     : 'div',
+				view    : 'I am page main',
+				cbRender: 'afterRender'
 			});
-
-			// Super 方法为调用父类方法，这里就是调用 sugar.Component.init(config)
-			this.Super('init', [config]);
 		},
 		afterRender: function () {
-			console.log('视图渲染完成，模块可以做后续处理了！');
+			console.log('视图渲染完成，组件可以做后续处理了！');
 		}
 	});
 
@@ -396,13 +394,13 @@ Component 类继承于 Module 类，所以 Component 的实例也有基础模块
 	// page1 的 DOM 呈现为：<div class="page-main">I am page main</div>
 
 	var page2 = sugar.core.create('page2', Page, {
-		'class': 'page2-main',
-		'tag'  : 'p'
+		class: 'page2-main',
+		tag  : 'p'
 	});
 	// page2 的 DOM 呈现为：<p class="page2-main">I am page main</p>
 
 	var page3 = sugar.core.create('page3', Page, {
-		'view': 'I am page3'
+		view: 'I am page3'
 	});
 	// page3 的 DOM 呈现为：<div class="page-main">I am page3</div>
 
@@ -429,20 +427,19 @@ Component 类继承于 Module 类，所以 Component 的实例也有基础模块
 	```javascript
 	var Page = sugar.Component.extend({
 		init: function (config) {
-			config = this.cover({
-				'target': document.body
-				'class' : 'page-main',
-				'tag'   : 'b',
-				'view'  : 'I am a page'
+			this.Super('init', config, {
+				target: document.body
+				class : 'page-main',
+				tag   : 'b',
+				view  : 'I am a page'
 			});
-			this.Super('init', arguments);
 		},
 		afterRender: function () {
 			var html = this.getConfig('view');
 			// 'I am a page'
 
 			var cfg = this.getConfig();
-			// {'class': 'page-main', 'tag': 'b', 'view': 'I am a page'}
+			// { class: 'page-main', tag: 'b', view: 'I am a page' }
 		}
 	});
 	```
@@ -464,13 +461,12 @@ Component 类继承于 Module 类，所以 Component 的实例也有基础模块
 	```javascript
 	var Page = sugar.Component.extend({
 		init: function (config) {
-			config = this.cover({
-				'target': document.body
-				'class' : 'page-main',
-				'tag'   : 'b',
-				'view'  : 'I am a page'
+			this.Super(init, config, {
+				target: document.body
+				class : 'page-main',
+				tag   : 'b',
+				view  : 'I am a page'
 			});
-			this.Super('init', arguments);
 		},
 		afterRender: function () {
 			var html = this.getConfig('view'); // 'I am a page'
@@ -499,11 +495,11 @@ Component 类继承于 Module 类，所以 Component 的实例也有基础模块
 	```javascript
 	var Page = sugar.Component.extend({
 		init: function (config) {
-			config = this.cover(config, {
-				'target': document.body
-				'class' : 'page',
-				'tag'   : 'p',
-				'view'  : '<div class="header"><div class="nav"></div></div>'
+			this.Super('init', config, {
+				target: document.body
+				class : 'page',
+				tag   : 'p',
+				view  : '<div class="header"><div class="nav"></div></div>'
 			});
 			this.Super('init', arguments);
 		},
@@ -594,5 +590,9 @@ Component 类继承于 Module 类，所以 Component 的实例也有基础模块
 
 
 ### 5. util 工具库
+
+```
+var util = sugar.util;
+```
 
 参见 https://github.com/tangbc/sugar/blob/master/src/util.js

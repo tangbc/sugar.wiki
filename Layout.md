@@ -10,28 +10,26 @@
 ```javascript
 var MyComponent = sugar.Component.extend({
 	init: function (config) {
-		config = this.cover(config, {
-			'view': '<h1>title</h1>'
+		this.Super('init', config, {
+			view: '<h1>title</h1>'
 		});
-		this.Super('init', arguments);
 	}
 });
 ```
 
 ### 外部模板布局
 
-将模板的静态文件地址放到配置参数 `template` 即可，`sugar` 内部使用 Ajax 请求模板地址，将返回的结果添加到布局中，另外，可以用 `tplParam` 来添加请求的参数：
+将模板的静态文件地址指定到配置参数 `template` 即可，`sugar` 内部使用 Ajax 请求模板地址，将返回的结果添加到布局中，另外，可以用 `tplParam` 来添加请求的参数：
 
 ```javascript
 var MyComponent = sugar.Component.extend({
 	init: function (config) {
-		config = this.cover(config, {
-			'template': 'path/to/component.html',
-			'tplParam': {
-				'ts': Date.now()
+		this.Super('init', config, {
+			template: 'path/to/component.html',
+			tplParam: {
+				nocache: Date.now()
 			}
 		});
-		this.Super('init', arguments);
 	}
 });
 ```
@@ -57,10 +55,9 @@ path/to/component.html 文件：
 ```javascript
 var MyComponent = sugar.Component.extend({
 	init: function (config) {
-		config = this.cover(config, {
-			'target': '#app'
+		this.Super('init', config, {
+			target: '#app'
 		});
-		this.Super('init', arguments);
 	}
 });
 ```
@@ -68,14 +65,15 @@ var MyComponent = sugar.Component.extend({
 注意：这种组件布局形式适用于单个功能组件，这种布局形式的组件不支持复用和继承。
 
 
-## 使用 MVVM 模式
+## 使用 MVVM
 
-MVVM 在 `sugar` 中是一个独立的功能库，实现数据绑定 + 视图刷新的功能，并支持计算属性。在组件内部使用 MVVM 只要指定数据模型字段参数 `model` 即可，此外还支持以下声明字段：
+MVVM 在 `sugar` 中是一个独立的功能库，实现数据绑定 + 视图刷新的功能。在组件内部使用 MVVM 只要指定数据模型字段参数 `model` 即可，此外还支持以下声明字段：
 
 * 计算属性对象 `computed`
 * 事件函数对象 `methods`
 * 批量 watch 对象 `watches`
 * 自定义指令刷新函数对象 `customs`
+* 自动挂载编译 `lazy`
 
 此外，`watches` 和 `methods` 中所有函数的上下文都会指向组件本身，具体的使用可参见 [MVVM 实例方法](/tangbc/sugar/wiki/MVVM)
 
@@ -95,29 +93,29 @@ MVVM 在 `sugar` 中是一个独立的功能库，实现数据绑定 + 视图刷
 ```javascript
 var MyComponent = sugar.Component.extend({
 	init: function (config) {
-		config = this.cover(config, {
-			'target': '#app',
-			'model': {
-				'title': 'xxdk',
-				'items': [
-					{'text': 'aaa'},
-					{'text': 'bbb'},
-					{'text': 'ccc'}
+		this.Super('init', config, {
+			target: '#app',
+			model: {
+				title: 'xxdk',
+				items: [
+					{text: 'aaa'},
+					{text: 'bbb'},
+					{text: 'ccc'}
 				]
 			},
-			'computed': {
-				'bookTitle': function () {
+			computed: {
+				bookTitle: function () {
 					// 计算属性必须为一个取值函数
 					// 并且必须有计算属性的返回值
 					// 取值函数的执行上下文(this)就是 model
 					return "《" + this.title "》";
 				}
 			},
-			'methods': {},
-			'watches': {},
-			'customs': {}
+			methods: {},
+			watches: {},
+			customs: {},
+			lazy: true
 		});
-		this.Super('init', arguments);
 	}
 });
 

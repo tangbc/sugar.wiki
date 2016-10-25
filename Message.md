@@ -11,8 +11,8 @@
 
 ```javascript
 var ComponentOne = sugar.Component.extend({
-	init: function () {
-		// 参数配置
+	init: function (config) {
+		this.Super('init', config);
 	},
 	afterRender: function () {
 		// fire 会将消息发到父组件，以及父组件的父组件……
@@ -22,10 +22,10 @@ var ComponentOne = sugar.Component.extend({
 
 var ComponentTwo = sugar.Component.extend({
 	init: function (config) {
-		config = this.cover(config, {
-			'view': '<SubComponent></SubComponent>',
-			'childs': {
-				'SubComponent': ComponentOne
+		this.Super('init', config, {
+			view: '<SubComponent></SubComponent>',
+			childs: {
+				SubComponent: ComponentOne
 			}
 		});
 	},
@@ -41,10 +41,10 @@ var ComponentTwo = sugar.Component.extend({
 
 var ComponentThree = sugar.Component.extend({
 	init: function (config) {
-		config = this.cover(config, {
-			'view': '<SubComponent></SubComponent>',
-			'childs': {
-				'SubComponent': ComponentTwo
+		this.Super('init', config, {
+			view: '<SubComponent></SubComponent>',
+			childs: {
+				SubComponent: ComponentTwo
 			}
 		});
 	},
@@ -65,8 +65,8 @@ var ComponentThree = sugar.Component.extend({
 
 ```javascript
 var ComponentOne = sugar.Component.extend({
-	init: function () {
-		// 参数配置
+	init: function (config) {
+		this.Super('init', config);
 	},
 	// 该消息由 ComponentThree 发出
 	// 因为 ComponentOne 是 ComponentTwo 的子组件，所以也能接收到广播消息
@@ -78,10 +78,10 @@ var ComponentOne = sugar.Component.extend({
 
 var ComponentTwo = sugar.Component.extend({
 	init: function (config) {
-		config = this.cover(config, {
-			'view': '<SubComponent></SubComponent>',
-			'childs': {
-				'SubComponent': ComponentOne
+		this.Super('init', config, {
+			view: '<SubComponent></SubComponent>',
+			childs: {
+				SubComponent: ComponentOne
 			}
 		});
 	},
@@ -94,10 +94,10 @@ var ComponentTwo = sugar.Component.extend({
 
 var ComponentThree = sugar.Component.extend({
 	init: function (config) {
-		config = this.cover(config, {
-			'view': '<SubComponent></SubComponent>',
-			'childs': {
-				'SubComponent': ComponentTwo
+		this.Super('init', config, {
+			view: '<SubComponent></SubComponent>',
+			childs: {
+				SubComponent: ComponentTwo
 			}
 		});
 	},
@@ -115,8 +115,8 @@ var ComponentThree = sugar.Component.extend({
 
 ```javascript
 var SubComponent = sugar.Component.extend({
-	init: function () {
-		// 参数配置
+	init: function (config) {
+		this.Super('init', config);
 	},
 	// 从 ComponentB 发来的消息
 	onMsgToSubComponent: function (msg) {
@@ -127,10 +127,10 @@ var SubComponent = sugar.Component.extend({
 var ComponentA = sugar.Component.extend({
 	init: function (config) {
 		config = this.cover(config, {
-			'target': document.body,
-			'view': '<Sub></Sub>',
-			'childs': {
-				'Sub': SubComponent
+			target: document.body,
+			view: '<Sub></Sub>',
+			childs: {
+				Sub: SubComponent
 			}
 		});
 	},
@@ -145,7 +145,7 @@ var compA = sugar.core.create('componentA', ComponentA);
 
 var ComponentB = sugar.Component.extend({
 	init: function (config) {
-		// 参数配置
+		this.Super('init', config);
 	},
 	afterRender: function () {
 		// 与 ComponentA 通信，'componentA' 是组件创建时的名称

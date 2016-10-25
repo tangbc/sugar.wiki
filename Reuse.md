@@ -20,25 +20,24 @@ MyComponent 是一个构造函数，生成组件的过程就是将组件的构�
 ```javascript
 var ShowGreet = sugar.Component.extend({
 	init: function (config) {
-		config = this.cover(config, {
-			'class': 'show-text',
-			'view' : 'hello world!'
+		this.Super('init', config, {
+			class: 'show-text',
+			view: 'hello world!'
 		});
-		this.Super('init', arguments);
 	}
 });
 
-// 生成 3 个实例
+// 生成 3 个组件实例（默认追加方式为 `appendChild` 也可指定为 `replace`）
 sugar.core.create('show1', ShowGreet, {
-	'target': document.body
+	target: document.body
 });
 
 sugar.core.create('show2', ShowGreet, {
-	'target': document.body
+	target: document.body
 });
 
 sugar.core.create('show2', ShowGreet, {
-	'target': document.body
+	target: document.body
 });
 ```
 
@@ -58,4 +57,4 @@ sugar.core.create('show2', ShowGreet, {
 ...
 ```
 
-组件的复用通常用在一些通用组件的开发，比如 `RadioGroup`, `DatePicker` 等，这种通用组件的共同点是使用组件的时候只需要关心组件的数据的输入即可。
+组件的复用通常用在一些通用组件的开发，比如 `RadioGroup`, `DatePicker` 等，这种通用组件的共同点是可以解决一些功能相似的组件的复用，使用组件的时候只需要关心组件的数据的输入即可。

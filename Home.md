@@ -25,39 +25,39 @@
 
 CMD
 ```javascript
-var Sugar = require('path/to/sugar.min');
 var MVVM = require('path/to/mvvm.min');
+var Sugar = require('path/to/sugar.min');
 ```
 
 AMD
 ```javascript
 require([
-	'path/to/sugar.min',
-	'path/to/mvvm.min'
-], function (sugar, MVVM) {
+	'path/to/mvvm.min',
+	'path/to/sugar.min'
+], function (MVVM, Sugar) {
    //
 });
 ```
 
 Global
 ```html
-<script type="text/javascript" src="path/to/sugar.min.js"></script>
 <script type="text/javascript" src="path/to/mvvm.min.js"></script>
+<script type="text/javascript" src="path/to/sugar.min.js"></script>
 <script type="text/javascript">
-  var Component = Sugar.Component;
   var vm = new MVVM({/*...*/});
+  var Component = Sugar.Component;
 </script>
 ```
 
 
 ## 兼容性
 
-不支持 IE8 及以下 (用了 `Object.defineProperty `和 `Object.create` 等较多 ES5 特性)
+不支持 IE8 及以下 (用了 `Object.defineProperty `和 `Object.create` 等 ES5 特性)，支持主流桌面和移动设备浏览器。
 
 
 ## 预览地址
 
 jsfiddle:
 
-* [mvvm](https://jsfiddle.net/tangbc/t4b9r4np/15/)
-* [sugar](https://jsfiddle.net/tangbc/may7jzb4/7/)
+* [MVVM](https://jsfiddle.net/tangbc/t4b9r4np/15/)
+* [Sugar](https://jsfiddle.net/tangbc/may7jzb4/9/)

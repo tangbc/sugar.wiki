@@ -1,22 +1,23 @@
 ## 组件的嵌套
 
-组件的嵌套对解决复杂的交互有很大的用处，`sugar` 支持命令式和声明式两种组件嵌套方式。
+组件的嵌套对解决复杂的交互有很大的用处，`sugar` 支持**命令式**和**声明式**两种组件嵌套方式。
 
 
 ### 命令式嵌套
+
 组件的命令式嵌套实际上是调用组件 API 的 `create` 方法去实现子组件的嵌套/创建
 
 ```javascript
 var AnOtherComponent = sugar.Component.extend({/**/});
 
 var MyComponent = sugar.Component.extend({
-	init: function () {
-		this.Super('init', arguments);
+	init: function (config) {
+		this.Super('init', config);
 	},
 	afterRender: function () {
 		// 用 create 方法创建子组件
 		this.create('sub', AnOtherComponent, {
-			'target': this.el // 子组件直接创建到当前组件容器内
+			target: this.el // 子组件直接创建到当前组件容器内
 		});
 
 		// 用 getChild 获取子组件实例
@@ -24,9 +25,9 @@ var MyComponent = sugar.Component.extend({
 	}
 });
 
-// 添加的页面中：
+// 添加到页面中：
 sugar.core.create('mycomponent', MyComponent, {
-	'target': document.body
+	target: document.body
 });
 ```
 
@@ -40,30 +41,28 @@ sugar.core.create('mycomponent', MyComponent, {
 ```javascript
 var AnOtherComponent = sugar.Component.extend({
 	init: function (config) {
-		config = this.cover(config, {
-			'view': 'I am sub-component'
+		this.Super('init', config, {
+			view: 'I am sub-component'
 		});
-		this.Super('init', arguments);
 	}
 });
 
 var MyComponent = sugar.Component.extend({
 	init: function (config) {
-		config = this.cover(config, {
-			'class': 'mycomp',
-			'view': `
+		this.Super('init', config, {
+			class: 'mycomp',
+			view: `
 				<h1>title</h1>
 				<SubComponentOne></SubComponentOne>
 				<SubComponentTwo></SubComponentTwo>
 			`,
 			// 子组件注册对象
-			'childs': {
-				'SubComponentOne': AnOtherComponent,
+			childs: {
+				SubComponentOne: AnOtherComponent,
 				// 也可用数组的形式添加子组件和它的配置参数
-				'SubComponentTwo': [AnOtherComponent, {'class': 'subcomp'}]
+				SubComponentTwo: [AnOtherComponent, { class: 'subcomp' }]
 			}
 		});
-		this.Super('init', arguments);
 	},
 	afterRender: function () {
 		var sub = this.getChild('SubComponentOne');
@@ -71,7 +70,7 @@ var MyComponent = sugar.Component.extend({
 });
 
 sugar.core.create('mycomponent', MyComponent, {
-	'target': document.body
+	target: document.body
 });
 ```
 结果：
