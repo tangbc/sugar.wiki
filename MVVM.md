@@ -31,14 +31,15 @@
 
 ```javascript
 /*
- * <必选> `view    ` 接受一个 DOM 元素，作为编译的目标元素
- * <必选> `model   ` 接受一个对象作为数据模型，字段不能包含*字符（会被解析成乘号）
- * <可选> `computed` 接受一个对象作为计算属性的声明，属性对应的必须是一个有返回值的取值函数
- * <可选> `methods ` 接受一个对象作为 v-on 事件函数的声明
- * <可选> `watches ` 接受一个对象作为批量 watch 的 callback 函数声明
- * <可选> `customs ` 接受一个对象作为自定义指令刷新函数的声明
- * <可选> `context ` 接受一个 v-on 事件和 watches 回调函数 this 指向的执行上下文，如不指定则为 model
- * <可选> `lazy `    接受一个布尔值告诉 Venus 是否进行手动编译目标元素
+ * <必选> `view    `  接受一个 DOM 元素，作为编译的目标元素
+ * <必选> `model   `  接受一个对象作为数据模型，字段不能包含*字符（会被解析成乘号）
+ * <可选> `computed`  接受一个对象作为计算属性的声明，属性对应的必须是一个有返回值的取值函数
+ * <可选> `methods `  接受一个对象作为 v-on 事件函数的声明
+ * <可选> `watches `  接受一个对象作为批量 watch 的 callback 函数声明
+ * <可选> `watchAll ` 接受一个函数作为整个 model 变化的回调
+ * <可选> `customs `  接受一个对象作为自定义指令刷新函数的声明
+ * <可选> `context `  接受一个 v-on 事件、watches 回调函数和 watchAll 的 this 指向的执行上下文，如不指定则为 model
+ * <可选> `lazy `     接受一个布尔值告诉 Venus 是否进行手动编译目标元素
  */
 let vm = new Venus({
 	'view': element,
@@ -71,8 +72,13 @@ let vm = new Venus({
 			'deep': true
 		}
 	},
+	watchAll: function (param, newVal, oldVal) {
+		// this 为 AppEdit 模块本身
+		// param.path 为变化值的访问路径
+		// param.action 数组操作的参数
+	},
 	'customs': {
-		'self-dir': function (initValOrNewValue, oldVal) {
+		'self-dir': function (initOrNewValue, oldVal) {
 			// this 指向指令对象, this.el 指向该自定义指令所在的元素节点
 		}
 	},

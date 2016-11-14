@@ -72,10 +72,11 @@ MVVM 在 `sugar` 中是一个独立的功能库，实现数据绑定 + 视图刷
 * 计算属性对象 `computed`
 * 事件函数对象 `methods`
 * 批量 watch 对象 `watches`
+* 统一变更回调函数 `watchAll`
 * 自定义指令刷新函数对象 `customs`
 * 手动挂载编译 `lazy`
 
-此外，`watches` 和 `methods` 中所有函数的上下文都会指向组件本身，具体的使用可参见 [MVVM 实例方法](/tangbc/sugar/wiki/MVVM)
+此外，`watches`, `methods` 和 `watchAll` 中所有函数的上下文都会指向组件本身，具体的使用可参见 [MVVM 实例方法](/tangbc/sugar/wiki/MVVM)
 
 ```html
 <body>
@@ -113,6 +114,7 @@ var MyComponent = sugar.Component.extend({
 			},
 			methods: {},
 			watches: {},
+			watchAll: function (param, newVal, oldVal) {},
 			customs: {},
 			lazy: false
 		});
