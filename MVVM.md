@@ -23,6 +23,7 @@
 * [v-cloak](/tangbc/sugar/wiki/MVVM-Directives#v-cloak) _编译到达状态_
 * [v-custom](/tangbc/sugar/wiki/MVVM-Directives#v-custom) _自定义指令_
 * [v-once](/tangbc/sugar/wiki/MVVM-Directives#v-once) _禁用数据绑定指令_
+* [v-hook](/tangbc/sugar/wiki/MVVM-Directives#v-hook) _ v-if/v-for 节点更新钩子函数_
 
 指令名称采用 `v-` 的缩写主要是因为 `v` 是 `view` 的首字母，代表着视图指令，还有就是，我也是个 Vue 粉 :-) ，虽然指令名称、功能和使用方法都和 Vue 很相似，但是实现的细节有很大不同。
 
@@ -42,34 +43,34 @@
  * <可选> `lazy `     接受一个布尔值告诉 Venus 是否进行手动编译目标元素
  */
 let vm = new Venus({
-	'view': element,
-	'model': {
-		'a': 1,
-		'title': 'xxdk',
-  		'items': []
+	view: element,
+	model: {
+		a: 1,
+		title: 'xxdk',
+  		items: []
 	},
-	'computed': {
-		'b': function () {
+	computed: {
+		b: function () {
 			// this 指向 model
 			return this.a + 1;
 		}
 	},
-	'methods': {
-		'vmClick': function () {
+	methods: {
+		vmClick: function () {
 			// this 为 context 字段指定的上下文，未指定则为 model
 		}
 	},
-	'watches': {
+	watches: {
 		// 简单 watch 直接传一个 callback 函数即可
-		'title': function () {
+		title: function () {
 			// this 为 context 字段指定的上下文，未指定则为 model
 		},
 		// deep watch 传一个对象指定 handler 和 deep 参数
-		'items': {
-			'handler': function (newVal, oldVal, fromDeep) {
+		items: {
+			handler: function (newVal, oldVal, fromDeep) {
 				// this 为 context 字段指定的上下文，未指定则为 model
 			},
-			'deep': true
+			deep: true
 		}
 	},
 	watchAll: function (param, newVal, oldVal) {
@@ -77,12 +78,20 @@ let vm = new Venus({
 		// param.path 为变化值的访问路径
 		// param.action 数组操作的参数
 	},
-	'customs': {
-		'self-dir': function (initOrNewValue, oldVal) {
+	customs: {
+		selfdir: function (initOrNewValue, oldVal) {
 			// this 指向指令对象, this.el 指向该自定义指令所在的元素节点
 		}
 	},
-	'context': this // methods 和 watches 中的回调上下文
+	hooks: {
+		afterAppend: function (el, index) {
+			// 当用在 v-for 时，el 是每一段列表选项，index 是下标
+		},
+		beforeRemove: function (el, isElse) {
+			// 当用在 v-if 时，el 是 if 节点，isElse 是否是 else 板块
+		}
+	},
+	context: this // methods 和 watches 中的回调上下文
 });
 ```
 

@@ -514,3 +514,40 @@
 
 	<h1 v-once v-on:click="clickTitle('text', 123)">{{ text }}</h1>
 	```
+
+
+### v-hook
+* 说明
+
+	`v-if` 和 `v-for` 都涉及到 DOM 片段的移除和添加，`v-hook` 的作用是在片段**移除之前**或**添加之后**调用相应的处理钩子
+
+
+* 示例
+	```javascript
+	vHooks: {
+		afterAppend: function (el, index) {
+			// 当用在 v-for 时，el 是每一段列表选项，index 是下标
+			// afterAppend 会在片段编译完成并且添加到列表文档后调用
+		},
+		beforeRemove: function (el, index) {
+			// beforeRemove 会在片段被 vm 从父节点移除之前调用
+		},
+
+		afterRender: function (el, isElse) {
+			// 当用在 v-if 时，el 是 if 节点，isElse 是否是 else 板块被渲染
+			// afterRender 会在 el 的布局内容渲染完成之后调用
+		},
+		beforeRender: function (el, isElse) {
+			// beforeRender 会在 el 的布局内容被 vm s清空之前调用
+		}
+	}
+	```
+
+	```html
+	<ul>
+		<li v-for="item in items" v-hook:after="afterAppend" v-hook:before="beforeRemove"></li>
+	</ul>
+
+	<div v-if="show" v-hook:after="afterRender" v-hook:before="beforeRender">xxdk</div>
+	<div v-else>txgc</div>
+	```
