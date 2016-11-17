@@ -41,9 +41,9 @@
  * <可选>  customs   接受一个对象作为自定义指令刷新函数的声明
  * <可选>  hooks     接收一个对象作为 v-if/v-for 节点更新的钩子函数声明
  * <可选>  context   接受一个 v-on 事件、watches 回调函数和 watchAll 的 this 指向的执行上下文，如不指定则为 model
- * <可选>  lazy      接受一个布尔值告诉 Venus 是否进行手动编译目标元素
+ * <可选>  lazy      接受一个布尔值告诉 MVVM 是否进行手动编译目标元素
  */
-let vm = new Venus({
+let vm = new MVVM({
 	view: element,
 	model: {
 		a: 1,
