@@ -36,7 +36,7 @@ sugar.core.create('show2', ShowGreet, {
 	target: document.body
 });
 
-sugar.core.create('show2', ShowGreet, {
+sugar.core.create('show3', ShowGreet, {
 	target: document.body
 });
 ```
