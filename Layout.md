@@ -110,7 +110,7 @@ var MyComponent = sugar.Component.extend({
 					// 计算属性必须为一个取值函数
 					// 并且必须有计算属性的返回值
 					// 取值函数的执行上下文(this)就是 model
-					return "《" + this.title "》";
+					return "《" + this.title + "》";
 				}
 			},
 			methods: {},
