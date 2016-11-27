@@ -524,7 +524,7 @@
 
 * 示例
 	```javascript
-	vHooks: {
+	hooks: {
 		afterAppend: function (el, index) {
 			// 当用在 v-for 时，el 是每一段列表选项，index 是下标
 			// afterAppend 会在片段编译完成并且添加到列表文档后调用
