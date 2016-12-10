@@ -62,6 +62,8 @@
 
 * 示例：**与 `v-show` 用法相同**
 
+* 注意：`v-if` 和 `v-for` 不能用于同一个节点，因为 DOM 移除会混乱，当需要在循环列表上销毁/重建一条数据应当直接操作数据即可。
+
 
 ### v-else
 * 说明：
@@ -525,27 +527,28 @@
 * 示例
 	```javascript
 	hooks: {
-		afterAppend: function (el, index) {
-			// 当用在 v-for 时，el 是每一段列表选项，index 是下标
-			// afterAppend 会在片段编译完成并且添加到列表文档后调用
+		afterItemAppend: function (el, index, guid) {
+			// 当用在 v-for 时，el 为当前添加的列表选项，index 为下标，guid 为每一段的唯一 id
+			// afterItemAppend 会在片段编译完成并且添加到列表文档后调用
 		},
-		beforeRemove: function (el, index) {
-			// beforeRemove 会在片段被 vm 从父节点移除之前调用
+		beforeItemRemove: function (el, index, guid) {
+			// el 为即将被移除列表选项，index 为移除之前的下标，guid 为被移除片段的唯一 id
+			// beforeItemRemove 会在片段被 vm 从父节点移除之前调用
 		},
 
 		afterRender: function (el, isElse) {
-			// 当用在 v-if 时，el 是 if 节点，isElse 是否是 else 板块被渲染
-			// afterRender 会在 el 的布局内容渲染完成之后调用
+			// 当用在 v-if 时，el 为 if 节点，isElse 为否是 else 板块被渲染
+			// afterRender 会在 el 被 vm 编译并渲染完成之后调用
 		},
 		beforeRender: function (el, isElse) {
-			// beforeRender 会在 el 的布局内容被 vm s清空之前调用
+			// beforeRender 会在 el 被 vm 清空销毁之前调用
 		}
 	}
 	```
 
 	```html
 	<ul>
-		<li v-for="item in items" v-hook:after="afterAppend" v-hook:before="beforeRemove"></li>
+		<li v-for="item in items" v-hook:after="afterItemAppend" v-hook:before="beforeItemRemove"></li>
 	</ul>
 
 	<div v-if="show" v-hook:after="afterRender" v-hook:before="beforeRender">xxdk</div>

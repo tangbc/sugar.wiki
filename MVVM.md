@@ -85,8 +85,8 @@ let vm = new MVVM({
 		}
 	},
 	hooks: {
-		afterAppend: function (el, index) {
-			// 当用在 v-for 时，el 是每一段列表选项，index 是下标
+		afterAppend: function (el, index, guid) {
+			// 当用在 v-for 时，el 是每一段列表选项，index 是下标 guid 是有 vfor 内部生成的一段选项唯一 id
 		},
 		beforeRemove: function (el, isElse) {
 			// 当用在 v-if 时，el 是 if 节点，isElse 是否是 else 板块
