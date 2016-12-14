@@ -1,4 +1,4 @@
-## 组件的嵌套
+## 组件的嵌套（子组件的创建方式）
 
 组件的嵌套对解决复杂的交互有很大的用处，`sugar` 支持**命令式**和**声明式**两种组件嵌套方式。
 
@@ -91,6 +91,74 @@ sugar.core.create('mycomponent', MyComponent, {
 
 
 声明式嵌套的组件将会在外部组件的渲染过程中同步创建，所以在所有嵌套的组件创建完成之后才会调用 `afterRender` 方法。
+
+
+### 结合 v-for 的动态子组件列表创建
+
+可以结合 MVVM 的 `v-for` 指令实现动态子组件的创建：
+
+```html
+<body>
+	<div id="app">
+		<ul>
+			<li v-for="sub in subs" v-hook:after="createSub" v-hook:before="removeSub"></li>
+		</ul>
+	</div>
+</body>
+```
+
+```javascript
+var SubComponent = sugar.Component.extend({
+	init: function (config) {/**/},
+	// 返回子组件的数据
+	getData: function () {
+		return '子组件数据';
+	}
+});
+
+var App = Sugar.Component.extend({
+	init: function (config) {
+		this.subids = [];
+		this.Super('init', config, {
+			target: '#app',
+			model: {
+				subs: [1,1,1]
+			},
+			hooks: {
+				createSub: this.createSub,
+				removeSub: this.removeSub
+			}
+		});
+	},
+	createSub: function (el, index, guid) {
+		this.subids.push(guid);
+		this.create(guid, SubComponent, {
+			target: el
+		});
+	},
+	removeSub: function (el, index, guid) {
+		var sub = this.getChild(guid);
+		if (sub) {
+			sub.destroy();
+			this.subids.$remove(guid);
+		}
+	},
+	// 获取所有子组件的数据
+	getAllData: function () {
+		var childData = [];
+		Sugar.util.each(this.subids, function (subid) {
+			var sub = this.getChild(subid);
+			if (sub) {
+				childData.push(sub.getData());
+			}
+		}, this);
+		return childData;
+	}
+});
+```
+
+
+项目的 [评分 demo](https://tangbc.github.io/sugar/demos/starRating/) 也用了该方法来实现动态子组件列表的创建。
 
 
 ---
