@@ -174,3 +174,8 @@ sugar.core.globalCast('userLogin', user);
 sugar.core.globalCast('userLogout', user);
 
 ```
+
+
+> 上一篇：[组件的嵌套](/tangbc/sugar/wiki/Nesting)
+
+> 下一篇：[完整 API](/tangbc/sugar/wiki/API)

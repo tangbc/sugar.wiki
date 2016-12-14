@@ -141,3 +141,9 @@ MVVM 编译后的结果：
 ```
 
 更多 MVVM 指令参考 [MVVM 指令系统](/tangbc/sugar/wiki/MVVM-Directives)
+
+
+> 上一篇：[组件定义与创建](/tangbc/sugar/wiki/Define-and-Create)
+
+> 下一篇：[组件的复用](/tangbc/sugar/wiki/Reuse)
+

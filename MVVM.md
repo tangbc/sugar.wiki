@@ -133,4 +133,6 @@ vm.mount();
 vm.destroy();
 ```
 
-指令的细节参看 [MVVM 指令系统](/tangbc/sugar/wiki/MVVM-Directives)
+
+> 下一篇：[MVVM 指令系统](/tangbc/sugar/wiki/MVVM-Directives)
+

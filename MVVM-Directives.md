@@ -554,3 +554,6 @@
 	<div v-if="show" v-hook:after="afterRender" v-hook:before="beforeRender">xxdk</div>
 	<div v-else>txgc</div>
 	```
+
+
+> 上一篇：[MVVM 实例方法](/tangbc/sugar/wiki/MVVM)
