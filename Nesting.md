@@ -158,7 +158,7 @@ var App = Sugar.Component.extend({
 ```
 
 
-项目的 [评分 demo](https://tangbc.github.io/sugar/demos/starRating/) 也用了该方法来实现动态子组件列表的创建。
+项目的 [打星评分 demo](https://tangbc.github.io/sugar/demos/starRating/) 也用了该方法来实现动态子组件列表的创建。
 
 
 ---
