@@ -27,7 +27,7 @@ var MyComponent2 = MyComponent.extend({
 	}
 	// 在这里可以选择性的新增属性或方法去完成 MyComponent 以外功能需求
 	// 同时 MyComponent 最初定义的方法和功能仍然存在，除非在这里被重写
-	// 不管新增或者被重写与否，原来的 MyComponent 不受任何影响
+	// 不管新增或者被重写与否，原来的 MyComponent 不受任何影响（immutable）
 });
 
 // 可以无限继承下去
