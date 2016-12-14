@@ -62,5 +62,5 @@ jsfiddle:
 * [MVVM](https://jsfiddle.net/tangbc/t4b9r4np/15/)
 * [Sugar](https://jsfiddle.net/tangbc/may7jzb4/9/)
 
-
+---
 > 下一篇：[组件定义与创建](/tangbc/sugar/wiki/Define-and-Create)
