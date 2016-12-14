@@ -598,4 +598,5 @@ var util = sugar.util;
 参见 https://github.com/tangbc/sugar/blob/master/src/util.js
 
 
+---
 > 上一篇：[组件间的消息通信](/tangbc/sugar/wiki/Message)

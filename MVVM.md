@@ -134,5 +134,6 @@ vm.destroy();
 ```
 
 
+---
 > 下一篇：[MVVM 指令系统](/tangbc/sugar/wiki/MVVM-Directives)
 

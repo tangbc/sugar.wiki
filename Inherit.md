@@ -56,6 +56,7 @@ var MyComponent4 = MyComponent3.extend({
 组件视图的渲染细节已经全部在 `sugar.Component` 的 `init` 方法中去实现和完成，这就是为什么在定义组件的时候只需要简单的配置参数、定义初始状态和数据就可以实现一个完整的组件，而完全不必去关心组件构建细节的原因。
 
 
+---
 > 上一篇：[组件的复用](/tangbc/sugar/wiki/Reuse)
 
 > 下一篇：[组件的嵌套](/tangbc/sugar/wiki/Nesting)

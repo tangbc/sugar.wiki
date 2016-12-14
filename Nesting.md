@@ -93,6 +93,7 @@ sugar.core.create('mycomponent', MyComponent, {
 声明式嵌套的组件将会在外部组件的渲染过程中同步创建，所以在所有嵌套的组件创建完成之后才会调用 `afterRender` 方法。
 
 
+---
 > 上一篇：[组件的继承](/tangbc/sugar/wiki/Inherit)
 
 > 下一篇：[组件间的消息通信](/tangbc/sugar/wiki/Message)
