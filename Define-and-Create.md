@@ -96,7 +96,7 @@ sugar.core.create('empty-component', sugar.Component, {
 
 可以在定义组件时通过改变这些预定义参数的值来定义组件的不同形态，也可以新增自定义参数实现更多的自定义扩展。`afterRender` 方法将会在组件视图全部渲染完成后调用。
 
-
+---
 > 上一篇：[介绍](/tangbc/sugar/wiki/Home)
 
 > 下一篇：[组件的布局](/tangbc/sugar/wiki/Layout)
