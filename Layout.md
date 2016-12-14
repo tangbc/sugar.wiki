@@ -40,6 +40,8 @@ path/to/component.html 文件：
 
 ```
 
+**注意：`template` 的布局内容优于 `view` 的内容，如同时指定只渲染 `template` 中的内容**
+
 
 ## 文档原有模板
 
