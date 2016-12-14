@@ -57,4 +57,10 @@ sugar.core.create('show3', ShowGreet, {
 ...
 ```
 
-组件的复用通常用在一些通用组件的开发，比如 `RadioGroup`, `DatePicker` 等，这种通用组件的共同点是可以解决一些功能相似的组件的复用，使用组件的时候只需要关心组件的数据的输入即可。
+组件的复用通常用在一些通用组件的开发，比如 `RadioGroup`, `DatePicker` 等，这种通用组件的共同点是可以解决一些功能相同的组件的复用，实现 DRY (don't repeat yourself)，使用组件的时候只需要关心组件的数据的输入即可。
+
+
+---
+> 上一篇：[组件的布局](/tangbc/sugar/wiki/Layout)
+
+> 下一篇：[组件的继承](/tangbc/sugar/wiki/Inherit)

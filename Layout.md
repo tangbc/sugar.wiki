@@ -40,7 +40,7 @@ path/to/component.html 文件：
 
 ```
 
-**注意：`template` 的布局内容优于 `view` 的内容，如同时指定只渲染 `template` 中的内容**
+注意：`template` 的布局内容优于 `view` 的内容，如同时指定只渲染 `template` 中的内容。
 
 
 ## 文档原有模板
@@ -64,12 +64,12 @@ var MyComponent = sugar.Component.extend({
 });
 ```
 
-注意：这种组件布局形式适用于单个功能组件，这种布局形式的组件不支持复用和继承。
+注意：这种组件布局形式适用于单个功能组件，这种布局形式的组件不建议进行复用和继承。
 
 
 ## 使用 MVVM
 
-MVVM 在 `sugar` 中是一个独立的功能库，实现数据绑定 + 视图刷新的功能。在组件内部使用 MVVM 只要指定数据模型字段参数 `model` 即可，此外还支持以下声明字段：
+MVVM 在 `sugar` 中是一个独立的功能库，实现数据绑定 + 视图刷新和表单元素双向数据绑定。在组件内部使用 MVVM 只要指定数据模型字段参数 `model` 即可，此外还支持以下声明字段：
 
 * 计算属性对象 `computed`
 * 事件函数对象 `methods`
@@ -77,7 +77,7 @@ MVVM 在 `sugar` 中是一个独立的功能库，实现数据绑定 + 视图刷
 * 统一变更回调函数 `watchAll`
 * 自定义指令刷新函数对象 `customs`
 * v-if/v-for 片段更新钩子函数对象 `hooks`
-* 手动挂载编译 `lazy`
+* 手动挂载编译（开发者控制编译时机） `lazy`
 
 此外，`watches`, `methods` 和 `watchAll` 中所有函数的上下文都会指向组件本身，具体的使用可参见 [MVVM 实例方法](/tangbc/sugar/wiki/MVVM)
 
