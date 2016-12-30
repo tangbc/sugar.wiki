@@ -57,9 +57,9 @@ Global
 
 ## 视图更新效率
 
-[render-list](http://tangbc.github.io/sugar/test/benchmarks/render-list/)
+* [render-list](http://tangbc.github.io/sugar/test/benchmarks/render-list/)
 
-[repaint-performance](http://tangbc.github.io/sugar/test/benchmarks/repaint-performance/)
+* [repaint-performance](http://tangbc.github.io/sugar/test/benchmarks/repaint-performance/)
 
 
 ## 预览地址
