@@ -55,6 +55,11 @@ Global
 不支持 IE8 及以下 (用了 `Object.defineProperty `和 `Object.create` 等 ES5 特性)，支持主流桌面和移动设备浏览器。
 
 
+## 视图更新效率
+
+数组对象变更下的重绘效率：https://tangbc.github.io/js-repaint-perfs/sugar/
+
+
 ## 预览地址
 
 jsfiddle:
