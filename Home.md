@@ -57,7 +57,9 @@ Global
 
 ## 视图更新效率
 
-数组对象变更下的重绘效率：https://tangbc.github.io/js-repaint-perfs/sugar/
+[render-list](http://tangbc.github.io/sugar/test/benchmarks/render-list/)
+
+[repaint-performance](http://tangbc.github.io/sugar/test/benchmarks/repaint-performance/)
 
 
 ## 预览地址
