@@ -1,7 +1,7 @@
 `mvvm.js` 是一个非常轻量的 mvvm 库（仅 28kb）， **`mvvm` 对 `sugar` 没有任何依赖**，指令系统功能齐全，能满足基本的 mvvm 模式开发需求。
 
 
-### 支持的指令列表：
+## 支持的指令列表：
 
 * [v-el](/tangbc/sugar/wiki/MVVM#v-el) _DOM 元素注册索引_
 * [v-text](/tangbc/sugar/wiki/MVVM#v-text) _文本填充_
@@ -28,7 +28,7 @@
 指令名称采用 `v-` 的缩写主要是因为 `v` 是 `view` 的首字母，代表着视图指令，还有就是，我也是个 Vue 粉 :-) ，虽然指令名称、功能和使用方法都和 Vue 很相似，但是实现的细节有很大不同。
 
 
-### 实例化 MVVM
+## 实例化 MVVM
 
 ```javascript
 /*
@@ -96,7 +96,7 @@ let vm = new MVVM({
 });
 ```
 
-### 实例的方法与属性：
+## 实例的方法与属性：
 
 ```javascript
 vm.$data // 数据模型对象
@@ -134,7 +134,7 @@ vm.destroy();
 ```
 
 
-### MVVM 指令系统
+## MVVM 指令系统
 
 <u>**以下所有指令的使用都可以在 [jsfiddle](https://jsfiddle.net/tangbc/t4b9r4np/15/) 进行预览或修改测试**</u>
 
