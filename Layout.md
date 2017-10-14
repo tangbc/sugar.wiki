@@ -79,7 +79,7 @@ MVVM 在 `sugar` 中是一个独立的功能库，实现数据绑定 + 视图刷
 * v-if/v-for 片段更新钩子函数对象 `hooks`
 * 手动挂载编译（开发者控制编译时机） `lazy`
 
-此外，`watches`, `methods` 和 `watchAll` 中所有函数的上下文都会指向组件本身，具体的使用可参见 [MVVM 实例方法](/tangbc/sugar/wiki/MVVM)
+此外，`watches`, `methods` 和 `watchAll` 中所有函数的上下文都会指向组件本身，具体的使用可参见 [MVVM 实例与指令](/tangbc/sugar/wiki/MVVM)
 
 ```html
 <body>
@@ -142,7 +142,7 @@ MVVM 编译后的结果：
 </body>
 ```
 
-更多 MVVM 指令参考 [MVVM 指令系统](/tangbc/sugar/wiki/MVVM-Directives)
+更多 MVVM 指令参考 [MVVM 实例与指令](/tangbc/sugar/wiki/MVVM)
 
 
 ---

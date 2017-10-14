@@ -3,27 +3,27 @@
 
 ### 支持的指令列表：
 
-* [v-el](/tangbc/sugar/wiki/#v-el) _DOM 元素注册索引_
-* [v-text](/tangbc/sugar/wiki/#v-text) _文本填充_
-* [v-html](/tangbc/sugar/wiki/#v-html) _布局填充_
-* [v-show](/tangbc/sugar/wiki/#v-show) _控制元素显示/隐藏_
-* [v-if](/tangbc/sugar/wiki/#v-if) _控制元素内容渲染_
-* [v-else](/tangbc/sugar/wiki/#v-else) _v-show, v-if 的 else 板块_
-* [v-model](/tangbc/sugar/wiki/#v-model) _双向数据绑定_
-	* [text & textarea](/tangbc/sugar/wiki/#v-model-for-text--textarea)
-	* [radio](/tangbc/sugar/wiki/#v-model-for-radio)
-	* [checkbox](/tangbc/sugar/wiki/#v-model-for-checkbox)
-	* [select](/tangbc/sugar/wiki/#v-model-for-select)
-* [v-bind](/tangbc/sugar/wiki/#v-bind) _属性绑定_
-	* [class](/tangbc/sugar/wiki/#v-bindclass)
-	* [style](/tangbc/sugar/wiki/#v-bindstyle)
-* [v-on](/tangbc/sugar/wiki/#v-on) _事件绑定_
-* [v-for](/tangbc/sugar/wiki/#v-for) _循环列表_
-* [v-pre](/tangbc/sugar/wiki/#v-pre) _跳过编译_
-* [v-cloak](/tangbc/sugar/wiki/#v-cloak) _编译到达状态_
-* [v-custom](/tangbc/sugar/wiki/#v-custom) _自定义指令_
-* [v-once](/tangbc/sugar/wiki/#v-once) _禁用数据绑定指令_
-* [v-hook](/tangbc/sugar/wiki/#v-hook) _v-if/v-for 节点更新钩子函数_
+* [v-el](/tangbc/sugar/wiki/MVVM#v-el) _DOM 元素注册索引_
+* [v-text](/tangbc/sugar/wiki/MVVM#v-text) _文本填充_
+* [v-html](/tangbc/sugar/wiki/MVVM#v-html) _布局填充_
+* [v-show](/tangbc/sugar/wiki/MVVM#v-show) _控制元素显示/隐藏_
+* [v-if](/tangbc/sugar/wiki/MVVM#v-if) _控制元素内容渲染_
+* [v-else](/tangbc/sugar/wiki/MVVM#v-else) _v-show, v-if 的 else 板块_
+* [v-model](/tangbc/sugar/wiki/MVVM#v-model) _双向数据绑定_
+	* [text & textarea](/tangbc/sugar/wiki/MVVM#v-model-for-text--textarea)
+	* [radio](/tangbc/sugar/wiki/MVVM#v-model-for-radio)
+	* [checkbox](/tangbc/sugar/wiki/MVVM#v-model-for-checkbox)
+	* [select](/tangbc/sugar/wiki/MVVM#v-model-for-select)
+* [v-bind](/tangbc/sugar/wiki/MVVM#v-bind) _属性绑定_
+	* [class](/tangbc/sugar/wiki/MVVM#v-bindclass)
+	* [style](/tangbc/sugar/wiki/MVVM#v-bindstyle)
+* [v-on](/tangbc/sugar/wiki/MVVM#v-on) _事件绑定_
+* [v-for](/tangbc/sugar/wiki/MVVM#v-for) _循环列表_
+* [v-pre](/tangbc/sugar/wiki/MVVM#v-pre) _跳过编译_
+* [v-cloak](/tangbc/sugar/wiki/MVVM#v-cloak) _编译到达状态_
+* [v-custom](/tangbc/sugar/wiki/MVVM#v-custom) _自定义指令_
+* [v-once](/tangbc/sugar/wiki/MVVM#v-once) _禁用数据绑定指令_
+* [v-hook](/tangbc/sugar/wiki/MVVM#v-hook) _v-if/v-for 节点更新钩子函数_
 
 指令名称采用 `v-` 的缩写主要是因为 `v` 是 `view` 的首字母，代表着视图指令，还有就是，我也是个 Vue 粉 :-) ，虽然指令名称、功能和使用方法都和 Vue 很相似，但是实现的细节有很大不同。
 
@@ -432,7 +432,7 @@ vm.destroy();
 	*  `.keyCode` 键盘事件指定按键
 	*  `.one` 绑定的事件只触发一次
 
-	可以在事件名后指定事件回调的参数(默认为原生事件对象 e )，比如 `$event` 替换为 e 。需要注意的是：事件函数和参数都会进行数据绑定，即如果更改数据中的事件函数或含有动态数据的参数，都会触发事件或参数的变更，如果不希望更改或减少数据绑定带来的内存消耗，可以使用 [v-once](/tangbc/sugar/wiki/#v-once) 指令进行禁用数据绑定。
+	可以在事件名后指定事件回调的参数(默认为原生事件对象 e )，比如 `$event` 替换为 e 。需要注意的是：事件函数和参数都会进行数据绑定，即如果更改数据中的事件函数或含有动态数据的参数，都会触发事件或参数的变更，如果不希望更改或减少数据绑定带来的内存消耗，可以使用 [v-once](/tangbc/sugar/wiki/MVVM#v-once) 指令进行禁用数据绑定。
 
 * 示例：
 
