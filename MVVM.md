@@ -134,7 +134,8 @@ vm.destroy();
 ```
 
 
-##MVVM 指令系统
+### MVVM 指令系统
+
 <u>**以下所有指令的使用都可以在 [jsfiddle](https://jsfiddle.net/tangbc/t4b9r4np/15/) 进行预览或修改测试**</u>
 
 ### v-el
