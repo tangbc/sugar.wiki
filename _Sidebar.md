@@ -11,5 +11,4 @@
 * [完整 API](/tangbc/sugar/wiki/API)
 
 **MVVM 系统**
-* [MVVM 实例方法](/tangbc/sugar/wiki/MVVM)
-* [MVVM 指令系统](/tangbc/sugar/wiki/MVVM-Directives)
+* [MVVM 实例与指令](/tangbc/sugar/wiki/MVVM)
