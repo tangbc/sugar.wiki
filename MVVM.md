@@ -463,6 +463,10 @@ vm.destroy();
 	<button v-on:click="if (ok) { title = 'success' } else { title = 'failed' }">Change Status</button>
 	```
 
+	```html
+	<button v-on:click="$event.target.textContent = Math.random()">Change text</button>
+	```
+
 	注意：使用内联语句的时候 `v-on` 内部将生成一个执行上下文为数据模型 `model` 的匿名函数作为事件的监听器。
 
 	一次绑定多个事件（这种情况下不支持传参和指定事件修饰符）：
