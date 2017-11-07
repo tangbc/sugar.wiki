@@ -424,7 +424,7 @@ vm.destroy();
 ### v-on
 * 说明：
 
-	为元素绑定事件，支持 6 种事件修饰符：
+	为元素绑定原生事件，支持 6 种事件修饰符：
 
 	*  `.self` 只在当前元素触发
 	*  `.stop` 阻止冒泡
@@ -433,7 +433,7 @@ vm.destroy();
 	*  `.keyCode` 键盘事件指定按键
 	*  `.one` 绑定的事件只触发一次
 
-	可以在事件名后指定事件回调的参数(默认为原生事件对象 e )，比如 `$event` 替换为 e 。需要注意的是：事件函数和参数都会进行数据绑定，即如果更改数据中的事件函数或含有动态数据的参数，都会触发事件或参数的变更，如果不希望更改或减少数据绑定带来的内存消耗，可以使用 [v-once](/tangbc/sugar/wiki/MVVM#v-once) 指令进行禁用数据绑定。
+	可以在事件名后指定事件回调的参数(默认为原生事件对象 e )，比如 `$event` 替换为 e 。
 
 * 示例：
 
@@ -446,19 +446,28 @@ vm.destroy();
 	</div>
 	```
 
-	传参数：
+	指定按下 enter 键触发
+	```html
+	<input type="text" v-on:keyup.13="pressEnter"/>
+	```
+
+	使用内联语句传递自定义参数：
 	```html
 	<button v-on:click="clickBtn($event, 123, 'abc')"></button>
 	```
 
-	一次绑定多个事件：
+	使用内联语句可以支持更多的逻辑处理，不必去新定义一个事件函数：
+
 	```html
-	<button v-on="{click: clickBtn, mouseover: overBtn(123, $event， 'abc')}"></button>
+    <span>{{ title }}</span>
+	<button v-on:click="if (ok) { title = 'success' } else { title = 'failed' }">Change Status</button>
 	```
 
-	指定按下 enter 键触发
+	注意：使用内联语句的时候 `v-on` 内部将生成一个执行上下文为数据模型 `model` 的匿名函数作为事件的监听器。
+
+	一次绑定多个事件（这种情况下不支持传参和指定事件修饰符）：
 	```html
-	<input type="text" v-on:keyup.13="pressEnter"/>
+	<button v-on="{click: clickBtn, mouseover: overBtn}"></button>
 	```
 
 	在 `v-for` 列表中的元素支持将绑定事件指定为一个删除事件 `$remove` 标识来删除列表选项：
@@ -469,41 +478,6 @@ vm.destroy();
 		</li>
 	</ul>
 	```
-
-	默认监测事件和参数的变化：
-
-	```javascript
-	{
-		title: 123,
-		evClick: function clickFirst (t) {
-			console.log(t);
-		}
-	}
-	```
-	```html
-	<h1 v-on:click="evClick(title)"></h1>
-	```
-
-	点击 h1 后打印 `123`，更改数据 `data.title = 456` 后再点击 h1 则打印 `456`。如果需要，绑定的事件都是可以改变的：
-
-	```javascript
-	data.evClick = function clickTwice () {
-		console.log(111);
-	}
-	```
-
-	这种情况下将解除原有的事件的绑定，再绑定函数新值，所以点击 h1 只能打印 `111` 了，这种情况下需要添加函数和参数的数据绑定，增加了内存占用。
-
-	有的情况下 `v-on` 绑定的事件处理函数是一个非常简单的函数（简单的赋值或者三元运算），这时候可以直接把处理逻辑的代码写在指令内部：
-
-	```html
-	<button v-on:click="show = false">隐藏</button>
-
-	<h3>{{ text }}</h3>
-	<button v-on:click="text = show ? '隐藏' : '显示'">切换</button>
-	```
-
-	这种情况下 mvvm 内部将生成一个执行上下文为 `model` 的匿名函数作为事件的监听器。
 
 
 ### v-for
@@ -651,9 +625,6 @@ vm.destroy();
 * 说明
 
 	元素的指令以及该元素所有子元素的指令都只渲染一次（指令初始值），并且不会进行任何的数据绑定。如果确定元素的所有子节点的视图不会或不需要根据数据的改变而改变（相当于弃用数据驱动），用 `v-once` 可以减少部分数据绑定带来的内存占用。
-
-	另外通过 `v-on` 绑定的事件函数和参数默认都会进行数据绑定，可在实际的大部分情况下我们不需要改变元素绑定的事件和参数，所以应该加上 `v-once` 来减少这部分的消耗。
-
 
 * 示例
 	```html
